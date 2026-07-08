@@ -6,20 +6,23 @@ import Services from "./components/Services";
 import Projects from "./components/Projects";
 import Resume from "./components/Resume";
 import Testimonials from "./components/Testimonials";
-import FooterStub from "./components/FooterStub";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import Reveal from "./components/Reveal";
 
 function App() {
   return (
-    <div className="font-body bg-paper text-ink">
+    <div className="font-body bg-paper text-ink overflow-x-hidden">
       <Navbar />
       <Hero />
-      <About />
-      <Skills />
-      <Services />
-      <Projects />
-      <Resume />
-      <Testimonials />
-      <FooterStub />
+      <Reveal><About /></Reveal>
+      <Reveal><Skills /></Reveal>
+      <Reveal><Services /></Reveal>
+      <Reveal><Projects /></Reveal>
+      <Reveal><Resume /></Reveal>
+      <Reveal><Testimonials /></Reveal>
+      <Contact />
+      <Footer />
     </div>
   );
 }
