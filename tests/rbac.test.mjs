@@ -19,10 +19,10 @@ test('manager roles share workspace pages but not administrator account pages', 
 })
 
 test('team members can access only their self-service pages', () => {
-  for (const path of ['/dashboard', '/leave', '/requests', '/requests/new', '/time-entries']) {
+  for (const path of ['/dashboard', '/leave', '/time-entries']) {
     assert.equal(canAccessPage('Team Member', path), true, path)
   }
-  for (const path of ['/people', '/users', '/projects', '/planner', '/reports', '/capacity/alerts', '/scenarios', '/team-recommendation']) {
+  for (const path of ['/people', '/requests', '/users', '/projects', '/planner', '/reports', '/capacity/alerts', '/scenarios', '/team-recommendation']) {
     assert.equal(canAccessPage('Team Member', path), false, path)
   }
 })
@@ -32,3 +32,4 @@ test('page matching handles a trailing slash and final request decision roles', 
   assert.equal(canDecidePortfolioRequest('Project Manager'), false)
   assert.equal(canDecidePortfolioRequest('Portfolio Manager'), true)
 })
+
