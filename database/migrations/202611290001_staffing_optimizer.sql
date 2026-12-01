@@ -158,11 +158,11 @@ BEGIN
                 'CREATE POLICY %I ON public.%I
                  USING (
                     tenant_id =
-                    NULLIF(current_setting(''app.tenant_id'', true), '')::INTEGER
+                    NULLIF(current_setting(''app.tenant_id'', true), '''')::INTEGER
                  )
                  WITH CHECK (
                     tenant_id =
-                    NULLIF(current_setting(''app.tenant_id'', true), '')::INTEGER
+                    NULLIF(current_setting(''app.tenant_id'', true), '''')::INTEGER
                  )',
                 t || '_tenant_isolation',
                 t
@@ -182,3 +182,4 @@ BEGIN
 END $$;
 
 COMMIT;
+
