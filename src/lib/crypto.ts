@@ -4,11 +4,13 @@ const ALGORITHM = "aes-256-gcm";
 const PREFIX = "enc:v1:";
 
 function getEncryptionKey(): Buffer {
-  const secret =
-    process.env.ENCRYPTION_KEY ||
-    process.env.SESSION_SECRET ||
-    "portfolioiq-dev-fallback-secret-key-change-in-prod";
-  return crypto.createHash("sha256").update(secret).digest();
+  const secret = process.env.ENCRYPTION_KEY || process.env.SESSION_SECRET;
+  if (!secret || secret.trim().length < 32) {
+    throw new Error(
+      "ENCRYPTION_KEY (or SESSION_SECRET) must be configured with at least 32 characters."
+    );
+  }
+  return crypto.createHash("sha256").update(secret.trim()).digest();
 }
 
 export function encryptSecret(plainText: string): string {
@@ -31,7 +33,6 @@ export function encryptSecret(plainText: string): string {
 export function decryptSecret(cipherText: string): string {
   if (!cipherText) return "";
   if (!cipherText.startsWith(PREFIX)) {
-    // Backward-compatible fallback for any legacy unencrypted rows
     return cipherText;
   }
 

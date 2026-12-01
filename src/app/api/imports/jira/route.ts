@@ -15,6 +15,35 @@ const jiraActionSchema = z.object({
   default_weekly_hours: z.number().min(1).max(40).optional(),
 })
 
+function validateJiraCloudUrl(rawUrl: string): string {
+  let parsed: URL
+  try {
+    parsed = new URL(rawUrl.trim())
+  } catch {
+    throw new Error('Invalid Jira Base URL format.')
+  }
+
+  if (parsed.protocol !== 'https:') {
+    throw new Error('Jira Base URL must use HTTPS.')
+  }
+
+  const host = parsed.hostname.toLowerCase()
+  const isAtlassianCloud =
+    host.endsWith('.atlassian.net') &&
+    host.length > '.atlassian.net'.length &&
+    !host.includes('..')
+
+  if (!isAtlassianCloud) {
+    throw new Error('Only Atlassian Cloud (*.atlassian.net) URLs are permitted.')
+  }
+
+  if (parsed.username || parsed.password || parsed.port) {
+    throw new Error('Jira Base URL must not contain credentials or custom ports.')
+  }
+
+  return `${parsed.protocol}//${host}`
+}
+
 export async function POST(request: NextRequest) {
   const authError = await authorizeApiRequest(request, 'workspace.manage')
   if (authError) return authError
@@ -37,7 +66,17 @@ export async function POST(request: NextRequest) {
       if (!base_url || !user_email) {
         return NextResponse.json({ message: 'Jira Base URL and Email are required.' }, { status: 400 })
       }
-      const cleanUrl = base_url.replace(/\/+$/, '')
+
+      let cleanUrl: string
+      try {
+        cleanUrl = validateJiraCloudUrl(base_url)
+      } catch (err) {
+        return NextResponse.json(
+          { success: false, message: err instanceof Error ? err.message : 'Invalid Jira URL.' },
+          { status: 400 },
+        )
+      }
+
       const existing = await pool.query(`SELECT api_token FROM jira_connections WHERE tenant_id = $1`, [user.tenantId])
       const storedEncrypted = existing.rows[0]?.api_token as string | undefined
       const effectiveToken = api_token || (storedEncrypted ? decryptSecret(storedEncrypted) : '')
@@ -48,6 +87,8 @@ export async function POST(request: NextRequest) {
       const authHeader = 'Basic ' + Buffer.from(`${user_email}:${effectiveToken}`).toString('base64')
       const testResp = await fetch(`${cleanUrl}/rest/api/3/myself`, {
         headers: { Authorization: authHeader, Accept: 'application/json' },
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
       })
       if (!testResp.ok) {
         return NextResponse.json(

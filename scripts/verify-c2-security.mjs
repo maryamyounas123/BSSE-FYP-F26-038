@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 
 const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const COOKIES = {
@@ -143,7 +143,7 @@ async function runAuthAndAuditSuite() {
     record(res.status === 401, `Auth Unauthenticated GET ${path}`, `expected 401, got ${res.status}`);
   }
 
-  const expiredRes = await req('/api/auth/session', { cookie: 'portfolioiq_session=invalid.tampered.token' });
+  const expiredRes = await req('/api/auth/session', { cookie: 'session=invalid.tampered.token' });
   record(expiredRes.status === 401, 'Auth Tampered/Expired Session Token', `expected 401, got ${expiredRes.status}`);
 
   if (COOKIES.tenantAAdmin) {
@@ -157,7 +157,7 @@ async function runAuthAndAuditSuite() {
   }
 
   for (const method of ['PUT', 'PATCH', 'DELETE']) {
-    const res = await req('/api/audit', { method, cookie: COOKIES.tenantAAdmin || 'portfolioiq_session=invalid' });
+    const res = await req('/api/audit', { method, cookie: COOKIES.tenantAAdmin || 'session=invalid' });
     record([401, 403, 405].includes(res.status), `Audit Immutability ${method} /api/audit`, `expected 405/401, got ${res.status}`);
   }
 

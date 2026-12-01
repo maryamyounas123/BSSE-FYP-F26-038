@@ -1,4 +1,4 @@
-// Client for the Python CP-SAT staffing service (solver-service/).
+﻿// Client for the Python CP-SAT staffing service (solver-service/).
 // Never throws: callers get { ok:false } and fall back to the TypeScript heuristic,
 // so the Team Recommendation screens keep working when the service is down.
 
@@ -96,7 +96,7 @@ export async function callSolver(payload: SolverPayload): Promise<SolverResult> 
   try {
     const response = await fetch(`${base.replace(/\/$/, '')}/recommend`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(process.env.SOLVER_API_KEY ? { 'X-API-Key': process.env.SOLVER_API_KEY } : {}) },
       body: JSON.stringify({ top_k: 3, time_limit_s: 1.5, ...payload }),
       signal: controller.signal,
       cache: 'no-store',
@@ -119,3 +119,4 @@ export async function callSolver(payload: SolverPayload): Promise<SolverResult> 
     clearTimeout(timer)
   }
 }
+

@@ -1,7 +1,7 @@
 ﻿import { decryptSecret } from '@/lib/crypto'
 import { pool, setTenantDbContext } from '@/lib/db'
 import { writeAuditEvent } from '@/lib/audit'
-import { mondayOfDate } from '@/lib/capacity'
+import { mondayOfDate, getCapacitySnapshots, lockEmployeesByIds } from '@/lib/capacity'
 
 export type ImportDataset = 'projects' | 'employees' | 'allocations'
 export type ImportMode = 'dry_run' | 'commit'
@@ -74,6 +74,16 @@ export async function runCsvIngestion(params: {
     const employeeMap = new Map<string, { id: number; name: string }>(
       existingEmployeesRes.rows.map((r) => [String(r.key), { id: Number(r.id), name: String(r.name) }]),
     )
+
+    // Pre-lock all referenced employees on allocation commit to prevent concurrent overbooking
+    if (dataset === 'allocations' && mode === 'commit') {
+      const targetEmpIds: number[] = []
+      for (const raw of rows) {
+        const emp = employeeMap.get(cleanText(raw?.employee_name).toLowerCase())
+        if (emp && emp.id > 0) targetEmpIds.push(emp.id)
+      }
+      await lockEmployeesByIds(client, tenantId, targetEmpIds)
+    }
 
     for (let i = 0; i < rows.length; i++) {
       const rowNum = i + 2
@@ -233,7 +243,7 @@ export async function runCsvIngestion(params: {
 
         const existingAlloc = emp.id > 0 && proj.id > 0
           ? await client.query(
-              `SELECT id FROM allocations
+              `SELECT id, allocation_hours FROM allocations
                WHERE tenant_id = $1 AND employee_id = $2 AND project_id = $3 AND week_start = $4::date
                LIMIT 1`,
               [tenantId, emp.id, proj.id, weekStart],
@@ -241,6 +251,25 @@ export async function runCsvIngestion(params: {
           : { rows: [] }
 
         const isUpdate = existingAlloc.rows.length > 0
+        const prevProjectHours = isUpdate ? Number(existingAlloc.rows[0].allocation_hours ?? 0) : 0
+
+        // C1 Effective Capacity Enforcement
+        if (emp.id > 0) {
+          const [snap] = await getCapacitySnapshots(client, tenantId, [weekStart], [emp.id])
+          if (snap) {
+            const otherBooked = Math.max(0, snap.booked_hours - prevProjectHours)
+            const maxAllowed = Math.max(0, snap.effective_capacity - otherBooked)
+            if (hours > maxAllowed + 0.001) {
+              errors.push({
+                row: rowNum,
+                identifier: `${emp.name} -> ${proj.name} (${weekStart})`,
+                message: `Exceeds effective weekly capacity (${hours}h requested, ${maxAllowed}h available after ${otherBooked}h booked and ${snap.leave_holiday_deduction}h leave/holiday).`,
+              })
+              continue
+            }
+          }
+        }
+
         if (previewRows.length < 25) {
           previewRows.push({
             row: rowNum,
@@ -373,7 +402,11 @@ export async function runJiraSync(params: {
       throw new Error('No Jira connection configured. Save credentials first or use Demo Jira Sync.')
     }
     const conn = connRes.rows[0]
-    const baseUrl = String(conn.base_url).replace(/\/+$/, '')
+    const parsedUrl = new URL(String(conn.base_url))
+    if (parsedUrl.protocol !== 'https:' || !parsedUrl.hostname.toLowerCase().endsWith('.atlassian.net')) {
+      throw new Error('Stored Jira Base URL violates HTTPS Atlassian Cloud policy.')
+    }
+    const baseUrl = `${parsedUrl.protocol}//${parsedUrl.hostname.toLowerCase()}`
     const authHeader = 'Basic ' + Buffer.from(`${conn.user_email}:${decryptSecret(String(conn.api_token))}`).toString('base64')
     const keysFilter = String(conn.project_keys || '')
       .split(',')
@@ -382,6 +415,8 @@ export async function runJiraSync(params: {
 
     const projResp = await fetch(`${baseUrl}/rest/api/3/project/search?maxResults=50`, {
       headers: { Authorization: authHeader, Accept: 'application/json' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
     })
     if (!projResp.ok) {
       throw new Error(`Jira API project fetch failed (HTTP ${projResp.status}). Verify URL, email, and API token.`)
@@ -408,6 +443,8 @@ export async function runJiraSync(params: {
         maxResults: 50,
         fields: ['summary', 'project', 'assignee', 'timeoriginalestimate'],
       }),
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
     })
     if (issueResp.ok) {
       const issueJson = await issueResp.json()
@@ -435,6 +472,7 @@ export async function runJiraSync(params: {
     await client.query('BEGIN')
     let insertedCount = 0
     let updatedCount = 0
+    const errors: RowError[] = []
     const previewRows: Array<Record<string, unknown>> = []
 
     const projectIdMap = new Map<string, number>()
@@ -461,7 +499,6 @@ export async function runJiraSync(params: {
       }
     }
 
-    // Aggregate weekly hours per (assignee, project)
     const grouped = new Map<string, { assigneeName: string; assigneeRole: string; projectName: string; hours: number }>()
     for (const issue of jiraIssues) {
       const gKey = `${issue.assigneeName.toLowerCase()}::${issue.projectName.toLowerCase()}`
@@ -478,7 +515,9 @@ export async function runJiraSync(params: {
       }
     }
 
+    let rowIdx = 1
     for (const item of grouped.values()) {
+      rowIdx++
       let pid = projectIdMap.get(item.projectName.toLowerCase())
       if (!pid) {
         const pRes = await client.query(
@@ -506,13 +545,33 @@ export async function runJiraSync(params: {
         insertedCount++
       }
 
+      await lockEmployeesByIds(client, tenantId, [empId])
+
       const aRes = await client.query(
-        `SELECT id FROM allocations
+        `SELECT id, allocation_hours FROM allocations
          WHERE tenant_id = $1 AND employee_id = $2 AND project_id = $3 AND week_start = $4::date
          LIMIT 1`,
         [tenantId, empId, pid, currentMonday],
       )
-      if (aRes.rows.length) {
+      const isUpdate = aRes.rows.length > 0
+      const prevHours = isUpdate ? Number(aRes.rows[0].allocation_hours ?? 0) : 0
+
+      // C1 Effective Capacity Enforcement for Jira allocations
+      const [snap] = await getCapacitySnapshots(client, tenantId, [currentMonday], [empId])
+      if (snap) {
+        const otherBooked = Math.max(0, snap.booked_hours - prevHours)
+        const maxAllowed = Math.max(0, snap.effective_capacity - otherBooked)
+        if (item.hours > maxAllowed + 0.001) {
+          errors.push({
+            row: rowIdx,
+            identifier: `${item.assigneeName} -> ${item.projectName}`,
+            message: `Skipped Jira allocation (${item.hours}h exceeds ${maxAllowed}h remaining weekly capacity).`,
+          })
+          continue
+        }
+      }
+
+      if (isUpdate) {
         await client.query(
           `UPDATE allocations SET allocation_hours = $1 WHERE id = $2 AND tenant_id = $3`,
           [item.hours, Number(aRes.rows[0].id), tenantId],
@@ -537,19 +596,23 @@ export async function runJiraSync(params: {
       )
     }
 
+    const failedCount = errors.length
     const totalRows = jiraProjects.length + grouped.size
     const runRes = await client.query(
       `INSERT INTO import_runs
         (tenant_id, source_type, dataset, mode, file_name, status, total_rows, inserted_count, updated_count, failed_count, errors_json, summary_json, created_by)
-       VALUES ($1, 'jira', 'jira_bundle', 'commit', $2, 'completed', $3, $4, $5, 0, '[]'::jsonb, $6::jsonb, $7)
+       VALUES ($1, 'jira', 'jira_bundle', 'commit', $2, $3, $4, $5, $6, $7, $8::jsonb, $9::jsonb, $10)
        RETURNING id`,
       [
         tenantId,
         demoMode ? 'Jira Demo Payload' : 'Jira Cloud REST API',
+        failedCount === 0 ? 'completed' : 'partial',
         totalRows,
         insertedCount,
         updatedCount,
-        JSON.stringify({ demoMode, projectsSynced: jiraProjects.length, allocationsSynced: grouped.size }),
+        failedCount,
+        JSON.stringify(errors.slice(0, 100)),
+        JSON.stringify({ demoMode, projectsSynced: jiraProjects.length, allocationsSynced: grouped.size, failedCount }),
         actorId,
       ],
     )
@@ -561,7 +624,7 @@ export async function runJiraSync(params: {
       action: demoMode ? 'import.jira.demo_synced' : 'import.jira.synced',
       entityType: 'import_run',
       entityId: runId,
-      metadata: { demoMode, insertedCount, updatedCount },
+      metadata: { demoMode, insertedCount, updatedCount, failedCount },
     })
 
     await client.query('COMMIT')
@@ -571,12 +634,12 @@ export async function runJiraSync(params: {
       sourceType: 'jira',
       dataset: 'jira_bundle',
       mode: 'commit',
-      status: 'completed',
+      status: failedCount === 0 ? 'completed' : 'partial',
       totalRows,
       insertedCount,
       updatedCount,
-      failedCount: 0,
-      errors: [],
+      failedCount,
+      errors,
       previewRows,
     }
   } catch (error) {

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'
+﻿import assert from 'node:assert/strict'
 import test from 'node:test'
 import { canAccessPage, canDecidePortfolioRequest } from '../src/lib/role-access.ts'
 
@@ -19,10 +19,10 @@ test('manager roles share workspace pages but not administrator account pages', 
 })
 
 test('team members can access only their self-service pages', () => {
-  for (const path of ['/dashboard', '/people', '/people/42', '/leave', '/requests', '/requests/new', '/time-entries']) {
+  for (const path of ['/dashboard', '/leave', '/requests', '/requests/new', '/time-entries']) {
     assert.equal(canAccessPage('Team Member', path), true, path)
   }
-  for (const path of ['/users', '/projects', '/planner', '/reports', '/capacity/alerts', '/scenarios', '/team-recommendation']) {
+  for (const path of ['/people', '/users', '/projects', '/planner', '/reports', '/capacity/alerts', '/scenarios', '/team-recommendation']) {
     assert.equal(canAccessPage('Team Member', path), false, path)
   }
 })

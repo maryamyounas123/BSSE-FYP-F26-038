@@ -158,6 +158,7 @@ export default function DataImportsPage() {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadMeta()
   }, [loadMeta])
 
@@ -833,3 +834,4 @@ export default function DataImportsPage() {
     </AppShell>
   )
 }
+
