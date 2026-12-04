@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 /src/generated/prisma
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Solver model cache
+.model_cache/
