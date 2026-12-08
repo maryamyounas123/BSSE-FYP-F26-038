@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
-    "test:capacity": "node --test tests/capacity-calculations.test.cjs",
-    "test:rbac": "node --test tests/role-access.test.cjs",
-    "test": "node --test tests/*.test.cjs"
+    "test:capacity": "node --import ./tests/register-alias.mjs --test tests/capacity-calculations.test.cjs tests/c1-capacity-math.test.mjs tests/capacity.test.mjs",
+    "test:rbac": "node --import ./tests/register-alias.mjs --test tests/role-access.test.cjs tests/rbac.test.mjs tests/api-guards.test.mjs",
+    "test": "node --import ./tests/register-alias.mjs --test tests/*.test.cjs tests/*.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -24,7 +24,7 @@
     "jose": "^6.2.16",
     "lucide-react": "^1.65.0",
     "next": "16.4.6",
-    "nodemailer": "^10.5.0",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",

@@ -1,10 +1,9 @@
-
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Copy, MailPlus, Search, Users, UserRoundPlus } from 'lucide-react'
+import { Copy, MailPlus, Search, Trash2, Users, UserRoundPlus } from 'lucide-react'
 import { AppShell } from '@/components/app-shell'
-import { roles, type Role } from '@/components/invite-user-modal'
+import { InviteUserModal, roles, type Role } from '@/components/invite-user-modal'
 import { Toast, cardCls, inputCls } from '@/components/modal'
 import { cn } from '@/lib/utils'
 import { requiresEmployeeProfile } from '@/lib/roles'
@@ -84,7 +83,10 @@ async function fetchAccountData(): Promise<{
   ])
   let employees: EmployeeOption[] = []
   let customRoles: string[] = []
-  if (customRolesResponse?.ok) { const customBody = await responseJson<{ roles: Array<{ name: string }> }>(customRolesResponse); customRoles = customBody.roles.map((item) => item.name) }
+  if (customRolesResponse?.ok) {
+    const customBody = await responseJson<{ roles: Array<{ name: string }> }>(customRolesResponse)
+    customRoles = customBody.roles.map((item) => item.name)
+  }
   if (employeesResponse?.ok) {
     const employeesBody = await responseJson<{ employees: Array<{ id: number | string; name: string }> }>(employeesResponse)
     employees = employeesBody.employees.map((employee) => ({ id: Number(employee.id), name: employee.name }))
@@ -111,6 +113,7 @@ export default function UsersPage() {
   const [customRoles, setCustomRoles] = useState<string[]>([])
   const [loadError, setLoadError] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [createOpen, setCreateOpen] = useState(false)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [inviteEmail, setInviteEmail] = useState('')
   const [inviteRole, setInviteRole] = useState<Role>('Team Member')
@@ -148,7 +151,7 @@ export default function UsersPage() {
         setCanManage(data.canManage)
         setCanManageRoles(data.canManageRoles)
         setIsAdmin(data.isAdmin)
-    setCustomRoles(data.customRoles)
+        setCustomRoles(data.customRoles)
         setLoadError(null)
       })
       .catch((error: unknown) => {
@@ -184,7 +187,7 @@ export default function UsersPage() {
       new Set(
         users
           .filter((user) => user.employee_id !== null)
-          .map((user) => user.employee_id),
+          .map((user) => Number(user.employee_id)),
       ),
     [users],
   )
@@ -194,7 +197,6 @@ export default function UsersPage() {
       employees.filter((employee) => !linkedEmployeeIds.has(employee.id)),
     [employees, linkedEmployeeIds],
   )
-
 
   async function updateUser(userId: number, changes: { role?: Role; status?: 'Active' | 'Disabled'; employee_id?: number | null }) {
     try {
@@ -212,6 +214,50 @@ export default function UsersPage() {
     }
   }
 
+  async function deleteUserAccount(targetUser: User) {
+    const confirmed = window.confirm(
+      `Delete login account for "${targetUser.name}" (${targetUser.email})?${
+        targetUser.employee_name
+          ? ` Their linked employee profile "${targetUser.employee_name}" will become available to link again.`
+          : ''
+      }`,
+    )
+    if (!confirmed) return
+
+    try {
+      const response = await fetch(`/api/users/${targetUser.id}`, {
+        method: 'DELETE',
+      })
+      await responseJson(response)
+      await reload()
+      setToast('User account deleted.')
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : 'Could not delete user account.')
+    }
+  }
+
+  async function handleCreateAccount(data: {
+    name: string
+    email: string
+    password: string
+    role: Role
+    employeeId: number | null
+  }) {
+    const response = await fetch('/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        role: data.role,
+        employee_id: data.employeeId,
+      }),
+    })
+    const result = await responseJson<{ message?: string }>(response)
+    await reload()
+    setToast(result.message ?? 'User account created and email sent.')
+  }
 
   async function sendInvitation(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -223,7 +269,8 @@ export default function UsersPage() {
         return
       }
       const response = await fetch('/api/onboarding/invites', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: inviteEmail.trim().toLowerCase(),
           role: inviteRole,
@@ -238,7 +285,9 @@ export default function UsersPage() {
       await reload()
     } catch (error) {
       setToast(error instanceof Error ? error.message : 'Could not send invitation.')
-    } finally { setInviteBusy(false) }
+    } finally {
+      setInviteBusy(false)
+    }
   }
 
   async function revokeInvite(inviteId: number) {
@@ -251,7 +300,6 @@ export default function UsersPage() {
       setToast(error instanceof Error ? error.message : 'Could not revoke invitation.')
     }
   }
-
 
   return (
     <AppShell active="User Management">
@@ -269,6 +317,13 @@ export default function UsersPage() {
 
           {canManage && (
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setCreateOpen(true)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#2868e8] px-3 text-[10px] font-semibold text-white hover:bg-[#1f56c7]"
+              >
+                <UserRoundPlus className="size-3.5" /> Create user & send email
+              </button>
               <button type="button" onClick={() => setInviteOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#dfe7f1] bg-white px-3 text-[10px] font-semibold text-[#3b4f70]"><MailPlus className="size-3.5" /> Invite by email</button>
             </div>
           )}
@@ -325,7 +380,7 @@ export default function UsersPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left">
+                <table className="w-full min-w-[700px] text-left">
                   <thead className="bg-[#f7f9fc]">
                     <tr className="text-[8px] font-bold uppercase tracking-[.08em] text-[#71809a]">
                       <th className="px-4 py-2.5">User</th>
@@ -333,6 +388,7 @@ export default function UsersPage() {
                       <th className="px-4 py-2.5">Role</th>
                       <th className="px-4 py-2.5">Employee profile</th>
                       <th className="px-4 py-2.5">Status</th>
+                      <th className="px-4 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
 
@@ -382,6 +438,20 @@ export default function UsersPage() {
                             <option value="Active">Active</option>
                             <option value="Disabled">Disabled</option>
                           </select>
+                        </td>
+
+                        <td className="px-4 py-2.5 text-right">
+                          {canManage && (isAdmin || user.role !== 'Admin') && (
+                            <button
+                              type="button"
+                              aria-label={`Delete ${user.name}`}
+                              onClick={() => void deleteUserAccount(user)}
+                              className="inline-flex items-center gap-1 rounded px-2 py-1 text-[9px] font-medium text-[#ea5263] hover:bg-[#fff0f1]"
+                            >
+                              <Trash2 className="size-3.5" />
+                              Delete
+                            </button>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -524,7 +594,14 @@ export default function UsersPage() {
         </div>
       )}
 
-
+      <InviteUserModal
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onInvite={handleCreateAccount}
+        existingEmails={users.map((u) => u.email.toLowerCase())}
+        employees={employeesWithoutAccounts}
+        availableRoles={isAdmin ? availableRoles : canManageRoles ? availableRoles.filter((r) => r !== 'Admin') : (['Team Member'] as Role[])}
+      />
 
       <Toast message={toast} onClose={() => setToast(null)} />
     </AppShell>

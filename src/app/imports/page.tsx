@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AppShell } from '@/components/app-shell'
@@ -12,13 +12,15 @@ import {
   Link2,
   Play,
   RefreshCw,
+  RotateCcw,
+  ShieldCheck,
   Sparkles,
   UploadCloud,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type DatasetKey = 'projects' | 'employees' | 'allocations'
-type TabKey = 'csv' | 'jira' | 'history'
+type TabKey = 'csv' | 'jira' | 'quality' | 'history'
 
 type FieldSpec = {
   key: string
@@ -83,7 +85,7 @@ type IngestionResult = {
   sourceType: 'csv' | 'jira'
   dataset: string
   mode: 'dry_run' | 'commit'
-  status: 'completed' | 'partial' | 'failed' | 'preview'
+  status: 'completed' | 'partial' | 'failed' | 'preview' | 'rolled_back'
   totalRows: number
   insertedCount: number
   updatedCount: number
@@ -103,6 +105,8 @@ type ImportRunRow = {
   inserted_count: number
   updated_count: number
   failed_count: number
+  mapped_pct?: number
+  rolled_back_at?: string | null
   actor_name: string | null
   created_at: string
   errors_json: Array<{ row: number; identifier: string; message: string }>
@@ -133,9 +137,11 @@ export default function DataImportsPage() {
   const [jiraBanner, setJiraBanner] = useState<{ tone: 'success' | 'error'; text: string } | null>(null)
   const [jiraResult, setJiraResult] = useState<IngestionResult | null>(null)
 
-  // History state
+  // History & Rollback state
   const [runs, setRuns] = useState<ImportRunRow[]>([])
   const [loadingMeta, setLoadingMeta] = useState(true)
+  const [rollingBackId, setRollingBackId] = useState<number | null>(null)
+  const [historyBanner, setHistoryBanner] = useState<{ tone: 'success' | 'error'; text: string } | null>(null)
 
   const loadMeta = useCallback(async () => {
     setLoadingMeta(true)
@@ -191,6 +197,10 @@ export default function DataImportsPage() {
       setCsvError('Please upload a valid .csv file.')
       return
     }
+    if (file.size > 2 * 1024 * 1024) {
+      setCsvError('CSV file is too large. Maximum allowed size is 2 MB.')
+      return
+    }
     try {
       const text = await file.text()
       const parsed = parseCSV(text)
@@ -215,9 +225,17 @@ export default function DataImportsPage() {
   }
 
   function downloadErrorCsv(errors: Array<{ row: number; identifier: string; message: string }>) {
+    const safeCsvCell = (value: string | number) => {
+      let text = String(value)
+      if (/^[\s]*[=+\-@]/.test(text) || /^[\t\r]/.test(text)) {
+        text = `'${text}`
+      }
+      return `"${text.replace(/"/g, '""')}"`
+    }
+
     const lines = [
       'row,identifier,error_message',
-      ...errors.map((e) => `${e.row},"${e.identifier.replace(/"/g, '""')}","${e.message.replace(/"/g, '""')}"`),
+      ...errors.map((e) => `${e.row},${safeCsvCell(e.identifier)},${safeCsvCell(e.message)}`),
     ]
     const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
@@ -325,6 +343,56 @@ export default function DataImportsPage() {
     }
   }
 
+  async function rollbackRun(runId: number) {
+    if (!window.confirm(`Roll back Import Run #${runId}? Newly inserted records from this run will be deleted.`)) {
+      return
+    }
+    setRollingBackId(runId)
+    setHistoryBanner(null)
+    try {
+      const res = await fetch('/api/imports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'rollback', runId }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Rollback failed.')
+      }
+      setHistoryBanner({ tone: 'success', text: data.message })
+      await loadMeta()
+    } catch (err) {
+      setHistoryBanner({
+        tone: 'error',
+        text: err instanceof Error ? err.message : 'Rollback failed.',
+      })
+    } finally {
+      setRollingBackId(null)
+    }
+  }
+
+  const qualityMetrics = useMemo(() => {
+    const activeRuns = runs.filter((r) => r.status !== 'rolled_back')
+    const totalRows = activeRuns.reduce((s, r) => s + Number(r.total_rows ?? 0), 0)
+    const failedRows = activeRuns.reduce((s, r) => s + Number(r.failed_count ?? 0), 0)
+    const validRows = Math.max(0, totalRows - failedRows)
+    const mappedPct = totalRows > 0 ? Number(((validRows / totalRows) * 100).toFixed(1)) : 100
+    const allErrors = activeRuns.flatMap((r) =>
+      (Array.isArray(r.errors_json) ? r.errors_json : []).map((err) => ({
+        runId: r.id,
+        dataset: r.dataset,
+        source: r.source_type,
+        ...err,
+      })),
+    )
+    return { totalRows, validRows, failedRows, mappedPct, allErrors }
+  }, [runs])
+
+  const csvMappedPct =
+    csvResult && csvResult.totalRows > 0
+      ? Number((((csvResult.totalRows - csvResult.failedCount) / csvResult.totalRows) * 100).toFixed(1))
+      : 100
+
   return (
     <AppShell active="Data Imports">
       <div className="mx-auto max-w-[1140px] px-4 py-6 md:px-6">
@@ -334,7 +402,7 @@ export default function DataImportsPage() {
               Data Imports &amp; Integrations
             </h1>
             <p className="mt-1 text-[11px] text-[#71809a]">
-              Ingest projects, team members, and weekly allocations from CSV files or Jira Cloud with validation and upsert protection.
+              Ingest projects, team members, and weekly allocations from CSV files or Jira Cloud with validation, data quality gates, and rollback protection.
             </p>
           </div>
         </div>
@@ -367,6 +435,20 @@ export default function DataImportsPage() {
           >
             <Link2 className="size-3.5" />
             Jira Cloud Sync
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab('quality')}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] font-medium transition',
+              tab === 'quality'
+                ? 'bg-[#2868e8] text-white'
+                : 'border border-[#e8edf4] bg-white text-[#3b4f70] hover:bg-[#f5f7fb]',
+            )}
+          >
+            <ShieldCheck className="size-3.5" />
+            Data Quality ({qualityMetrics.mappedPct}%)
           </button>
 
           <button
@@ -504,9 +586,21 @@ export default function DataImportsPage() {
               <div className="rounded-xl border border-[#e8edf4] bg-white p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="rounded-full bg-[#edf4ff] px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#2868e8]">
-                      {csvResult.mode === 'dry_run' ? 'Dry-Run Preview' : `Committed · Run #${csvResult.runId}`}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[#edf4ff] px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#2868e8]">
+                        {csvResult.mode === 'dry_run' ? 'Dry-Run Preview' : `Committed · Run #${csvResult.runId}`}
+                      </span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2.5 py-0.5 text-[9px] font-semibold',
+                          csvMappedPct >= 95
+                            ? 'bg-[#effbf5] text-[#08764f]'
+                            : 'bg-[#fff8e9] text-[#8b5a08]',
+                        )}
+                      >
+                        Mapped rows: {csvMappedPct}% {csvMappedPct >= 95 ? '(Target ≥ 95% met)' : '(Below 95% target)'}
+                      </span>
+                    </div>
                     <h3 className="mt-1.5 text-[13px] font-semibold text-[#102a55]">
                       {csvResult.totalRows} rows processed · {csvResult.insertedCount} to insert · {csvResult.updatedCount} to update · {csvResult.failedCount} errors
                     </h3>
@@ -751,14 +845,84 @@ export default function DataImportsPage() {
           </div>
         )}
 
-        {/* TAB 3: IMPORT HISTORY */}
+        {/* TAB 3: DATA QUALITY SCREEN */}
+        {tab === 'quality' && (
+          <div className="mt-5 space-y-5">
+            <div className="grid gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-[#e8edf4] bg-white p-4">
+                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8290a5]">Mapped Rows Rate</p>
+                <p className="mt-1 text-[20px] font-semibold text-[#102a55]">{qualityMetrics.mappedPct}%</p>
+                <p className="mt-0.5 text-[9px] text-[#08764f]">
+                  {qualityMetrics.mappedPct >= 95 ? 'Meets ≥ 95% quality target' : 'Needs row cleanup (< 95%)'}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#e8edf4] bg-white p-4">
+                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8290a5]">Total Rows Processed</p>
+                <p className="mt-1 text-[20px] font-semibold text-[#102a55]">{qualityMetrics.totalRows}</p>
+                <p className="mt-0.5 text-[9px] text-[#71809a]">Across {runs.length} ingestion runs</p>
+              </div>
+              <div className="rounded-xl border border-[#e8edf4] bg-white p-4">
+                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8290a5]">Clean Validated Rows</p>
+                <p className="mt-1 text-[20px] font-semibold text-[#08764f]">{qualityMetrics.validRows}</p>
+                <p className="mt-0.5 text-[9px] text-[#71809a]">Passed schema &amp; FK rules</p>
+              </div>
+              <div className="rounded-xl border border-[#e8edf4] bg-white p-4">
+                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8290a5]">Rejected / Failed Rows</p>
+                <p className="mt-1 text-[20px] font-semibold text-[#a72838]">{qualityMetrics.failedRows}</p>
+                <p className="mt-0.5 text-[9px] text-[#71809a]">Quarantined with row diagnostics</p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[#e8edf4] bg-white p-5">
+              <h2 className="text-[13px] font-semibold text-[#102a55]">Row-Level Data Quality Diagnostics</h2>
+              <p className="mt-0.5 text-[10px] text-[#71809a]">
+                Detailed breakdown of validation failures caught during CSV and Jira ingestion runs.
+              </p>
+
+              {qualityMetrics.allErrors.length === 0 ? (
+                <p className="py-8 text-center text-[11px] text-[#08764f]">
+                  Zero row-level validation errors across active ingestion runs.
+                </p>
+              ) : (
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-[10px]">
+                    <thead>
+                      <tr className="border-b border-[#e8edf4] text-[#8290a5]">
+                        <th className="px-2.5 py-2 font-semibold uppercase">Run</th>
+                        <th className="px-2.5 py-2 font-semibold uppercase">Source</th>
+                        <th className="px-2.5 py-2 font-semibold uppercase">Dataset</th>
+                        <th className="px-2.5 py-2 font-semibold uppercase">Row #</th>
+                        <th className="px-2.5 py-2 font-semibold uppercase">Record Identifier</th>
+                        <th className="px-2.5 py-2 font-semibold uppercase">Validation Error</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {qualityMetrics.allErrors.map((err, idx) => (
+                        <tr key={idx} className="border-b border-[#f1f5fb]">
+                          <td className="px-2.5 py-2 font-medium text-[#102a55]">#{err.runId}</td>
+                          <td className="px-2.5 py-2 uppercase text-[#3b4f70]">{err.source}</td>
+                          <td className="px-2.5 py-2 capitalize text-[#3b4f70]">{err.dataset}</td>
+                          <td className="px-2.5 py-2 text-[#19315b]">{err.row}</td>
+                          <td className="px-2.5 py-2 font-medium text-[#19315b]">{err.identifier}</td>
+                          <td className="px-2.5 py-2 text-[#a72838]">{err.message}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: IMPORT HISTORY */}
         {tab === 'history' && (
           <div className="mt-5 rounded-xl border border-[#e8edf4] bg-white p-5">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-[13px] font-semibold text-[#102a55]">Import Run Audit History</h2>
                 <p className="mt-0.5 text-[10px] text-[#71809a]">
-                  Tenant-isolated log of all committed CSV and Jira ingestion runs.
+                  Tenant-isolated log of all committed CSV and Jira ingestion runs with one-click rollback.
                 </p>
               </div>
               <button
@@ -770,6 +934,19 @@ export default function DataImportsPage() {
                 Refresh
               </button>
             </div>
+
+            {historyBanner && (
+              <div
+                className={cn(
+                  'mt-4 rounded-lg border p-3 text-[11px]',
+                  historyBanner.tone === 'success'
+                    ? 'border-[#bfead7] bg-[#effbf5] text-[#08764f]'
+                    : 'border-[#f4c7cc] bg-[#fff1f2] text-[#a72838]',
+                )}
+              >
+                {historyBanner.text}
+              </div>
+            )}
 
             {loadingMeta ? (
               <p className="py-8 text-center text-[11px] text-[#8290a5]">Loading import history…</p>
@@ -786,44 +963,69 @@ export default function DataImportsPage() {
                       <th className="px-2.5 py-2 font-semibold uppercase">Source</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Dataset</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">File / Origin</th>
+                      <th className="px-2.5 py-2 font-semibold uppercase">Mapped %</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Inserted</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Updated</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Failed</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Status</th>
-                      <th className="px-2.5 py-2 font-semibold uppercase">Run By</th>
                       <th className="px-2.5 py-2 font-semibold uppercase">Timestamp</th>
+                      <th className="px-2.5 py-2 text-right font-semibold uppercase">Rollback</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {runs.map((run) => (
-                      <tr key={run.id} className="border-b border-[#f1f5fb]">
-                        <td className="px-2.5 py-2 font-medium text-[#102a55]">#{run.id}</td>
-                        <td className="px-2.5 py-2 uppercase text-[#3b4f70]">{run.source_type}</td>
-                        <td className="px-2.5 py-2 capitalize text-[#3b4f70]">{run.dataset.replace('_', ' ')}</td>
-                        <td className="px-2.5 py-2 text-[#19315b]">{run.file_name || '—'}</td>
-                        <td className="px-2.5 py-2 font-medium text-[#08764f]">{run.inserted_count}</td>
-                        <td className="px-2.5 py-2 font-medium text-[#8b5a08]">{run.updated_count}</td>
-                        <td className="px-2.5 py-2 font-medium text-[#a72838]">{run.failed_count}</td>
-                        <td className="px-2.5 py-2">
-                          <span
-                            className={cn(
-                              'rounded-full px-2 py-0.5 text-[9px] font-medium capitalize',
-                              run.status === 'completed'
-                                ? 'bg-[#effbf5] text-[#08764f]'
-                                : run.status === 'partial'
-                                  ? 'bg-[#fff8e9] text-[#8b5a08]'
-                                  : 'bg-[#fff1f2] text-[#a72838]',
+                    {runs.map((run) => {
+                      const canRollback =
+                        run.status !== 'rolled_back' &&
+                        !run.rolled_back_at &&
+                        run.inserted_count > 0 &&
+                        run.updated_count === 0
+                      return (
+                        <tr key={run.id} className="border-b border-[#f1f5fb]">
+                          <td className="px-2.5 py-2 font-medium text-[#102a55]">#{run.id}</td>
+                          <td className="px-2.5 py-2 uppercase text-[#3b4f70]">{run.source_type}</td>
+                          <td className="px-2.5 py-2 capitalize text-[#3b4f70]">{run.dataset.replace('_', ' ')}</td>
+                          <td className="px-2.5 py-2 text-[#19315b]">{run.file_name || '—'}</td>
+                          <td className="px-2.5 py-2 font-medium text-[#102a55]">{run.mapped_pct ?? 100}%</td>
+                          <td className="px-2.5 py-2 font-medium text-[#08764f]">{run.inserted_count}</td>
+                          <td className="px-2.5 py-2 font-medium text-[#8b5a08]">{run.updated_count}</td>
+                          <td className="px-2.5 py-2 font-medium text-[#a72838]">{run.failed_count}</td>
+                          <td className="px-2.5 py-2">
+                            <span
+                              className={cn(
+                                'rounded-full px-2 py-0.5 text-[9px] font-medium capitalize',
+                                run.status === 'completed'
+                                  ? 'bg-[#effbf5] text-[#08764f]'
+                                  : run.status === 'rolled_back'
+                                    ? 'bg-[#f1f4f8] text-[#71809a]'
+                                    : run.status === 'partial'
+                                      ? 'bg-[#fff8e9] text-[#8b5a08]'
+                                      : 'bg-[#fff1f2] text-[#a72838]',
+                              )}
+                            >
+                              {run.status.replace('_', ' ')}
+                            </span>
+                          </td>
+                          <td className="px-2.5 py-2 text-[#8290a5]">
+                            {new Date(run.created_at).toLocaleString()}
+                          </td>
+                          <td className="px-2.5 py-2 text-right">
+                            {canRollback ? (
+                              <button
+                                type="button"
+                                disabled={rollingBackId === run.id}
+                                onClick={() => void rollbackRun(run.id)}
+                                className="inline-flex items-center gap-1 rounded border border-[#f4c7cc] bg-[#fff5f6] px-2 py-1 text-[9px] font-medium text-[#a72838] hover:bg-[#ffe4e6] disabled:opacity-50"
+                              >
+                                <RotateCcw className="size-2.5" />
+                                {rollingBackId === run.id ? 'Undoing…' : 'Rollback'}
+                              </button>
+                            ) : (
+                              <span className="text-[9px] text-[#9aa6b8]">—</span>
                             )}
-                          >
-                            {run.status}
-                          </span>
-                        </td>
-                        <td className="px-2.5 py-2 text-[#3b4f70]">{run.actor_name || 'System'}</td>
-                        <td className="px-2.5 py-2 text-[#8290a5]">
-                          {new Date(run.created_at).toLocaleString()}
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -834,4 +1036,3 @@ export default function DataImportsPage() {
     </AppShell>
   )
 }
-

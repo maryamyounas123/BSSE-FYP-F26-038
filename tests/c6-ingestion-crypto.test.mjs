@@ -60,3 +60,62 @@ test("C6 Ingestion: CSV & Jira allocation writes enforce C1 capacity snapshots &
   assert.ok(ingSrc.includes("getCapacitySnapshots"));
   assert.ok(ingSrc.includes("lockEmployeesByIds"));
 });
+
+test("C6 Rollback: imports route handles missing rolled_back_at column gracefully", () => {
+  const importsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "src/app/api/imports/route.ts"),
+    "utf8",
+  );
+  // Guard exists for GET query
+  assert.ok(importsSrc.includes("has_rolled_back_at"));
+  // Guard exists for rollback UPDATE
+  assert.ok(importsSrc.includes("has_col"));
+  // Both column checks use information_schema
+  const colCheckCount = (importsSrc.match(/information_schema\.columns/g) || []).length;
+  assert.ok(colCheckCount >= 2, `expected >=2 column checks, got ${colCheckCount}`);
+});
+
+test("C6 Ingestion: persistImportRowErrors uses SAVEPOINT for graceful table-missing handling", () => {
+  const ingSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "src/lib/ingestion.ts"),
+    "utf8",
+  );
+  assert.ok(ingSrc.includes("SAVEPOINT sp_row_err"));
+  assert.ok(ingSrc.includes("ROLLBACK TO SAVEPOINT sp_row_err"));
+});
+
+test("C2 Role matrix: verify-c2-security.mjs covers HR, Finance, QA and PM roles", () => {
+  const scriptSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "scripts/verify-c2-security.mjs"),
+    "utf8",
+  );
+  assert.ok(scriptSrc.includes("HR & Operations Manager"));
+  assert.ok(scriptSrc.includes("Finance Manager"));
+  assert.ok(scriptSrc.includes("QA Engineer"));
+  assert.ok(scriptSrc.includes("TENANT_A_HR_COOKIE"));
+  assert.ok(scriptSrc.includes("TENANT_A_FINANCE_COOKIE"));
+  assert.ok(scriptSrc.includes("TENANT_A_QA_COOKIE"));
+  assert.ok(scriptSrc.includes("ADMIN_ONLY_READ"));
+});
+
+test("C3 Staffing decision: assign route inserts staffing_decision record in transaction", () => {
+  const assignSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "src/app/api/team-recommendations/assign/route.ts"),
+    "utf8",
+  );
+  assert.ok(assignSrc.includes("staffing_decision"));
+  assert.ok(assignSrc.includes("decided_by"));
+  assert.ok(assignSrc.includes("chosen_member_ids"));
+  // Insert is inside the same transaction as team assignment
+  assert.ok(assignSrc.includes("await client.query('COMMIT')"));
+});
+
+test("C3 Benchmark: eval script can produce staffing_decision SQL inserts with PM data", () => {
+  const benchSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "solver-service/eval/run_benchmark.py"),
+    "utf8",
+  );
+  assert.ok(benchSrc.includes("staffing_decision_inserts.sql"));
+  assert.ok(benchSrc.includes("chosen_member_ids"));
+  assert.ok(benchSrc.includes("pm_benchmark"));
+});

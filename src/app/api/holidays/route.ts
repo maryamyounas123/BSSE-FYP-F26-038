@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -18,6 +19,7 @@ function isUniqueViolation(error: unknown): boolean {
 }
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'leave.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -38,9 +40,12 @@ export async function GET(request: NextRequest) {
     console.error('Holidays GET error:', error)
     return NextResponse.json({ message: 'Failed to load holidays' }, { status: 500 })
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'holidays.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -101,4 +106,6 @@ export async function POST(request: NextRequest) {
   } finally {
     client.release()
   }
+
+  })
 }

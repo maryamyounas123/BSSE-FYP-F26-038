@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -15,6 +16,7 @@ const scenarioSchema = z.object({
 })
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'scenarios.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -40,9 +42,12 @@ export async function GET(request: NextRequest) {
     console.error('Scenarios GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load scenarios' }, { status: 500 })
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'scenarios.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -160,4 +165,6 @@ export async function POST(request: NextRequest) {
     console.error('Scenarios POST error:', error)
     return NextResponse.json({ success: false, message: 'Failed to calculate and save scenario' }, { status: 500 })
   }
+
+  })
 }

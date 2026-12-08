@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -11,6 +12,7 @@ type RouteContext = { params: Promise<{ id: string }> }
 const decisionSchema = z.object({ status: z.enum(['approved', 'rejected']) })
 
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'budget.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -78,4 +80,6 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
   } finally {
     client.release()
   }
+
+  })
 }

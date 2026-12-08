@@ -94,8 +94,13 @@ def prepare(req: RecommendRequest, start_idx: int = 0,
         pts = []
         qual: set[str] = set()
         best_level = 0
+        skill_levels = {
+            key.strip().casefold(): value
+            for key, value in e.skills.items()
+            if isinstance(key, str)
+        }
         for name, rl in required.items():
-            have = e.skills.get(name, 0)
+            have = skill_levels.get(name.strip().casefold(), 0)
             best_level = max(best_level, have)
             if have >= rl:
                 pts.append(1.0)
@@ -168,6 +173,8 @@ def _solve_once(allowed: list[Cand], req: RecommendRequest, must: set[int],
     m.Add(sum(x.values()) >= lo)
     m.Add(sum(x.values()) <= hi)
 
+    member_skill_vars = {}
+
     for s in req.skills:
         ys = []
         for c in allowed:
@@ -178,6 +185,8 @@ def _solve_once(allowed: list[Cand], req: RecommendRequest, must: set[int],
         if not ys:
             return None
         m.Add(sum(ys) >= 1)
+
+    _ = member_skill_vars  # unused; keep variable for readability
 
     for pid in must:
         m.Add(x[pid] == 1)
@@ -247,7 +256,7 @@ def solve_relaxed(cands: list[Cand], req: RecommendRequest, time_limit: float = 
 
     over = None
     if req.budget_cap is not None:
-        ub = 10**9
+        ub = sum(c.cost for c in pool)
         over = m.NewIntVar(0, ub, "over")
         m.Add(sum(c.cost * x[c.id] for c in pool) - int(math.floor(req.budget_cap)) <= over)
 

@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth'
@@ -9,6 +10,7 @@ import { authorizeApiRequest } from '@/lib/api-permission-guard'
 const querySchema = z.object({ week_start: z.string().date().optional() })
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'time_entries.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -64,4 +66,6 @@ export async function GET(request: NextRequest) {
     console.error('My Week GET error:', error)
     return NextResponse.json({ message: 'Failed to load your week' }, { status: 500 })
   }
+
+  })
 }

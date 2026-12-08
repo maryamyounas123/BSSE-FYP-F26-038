@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, isManager } from '@/lib/auth'
@@ -6,6 +7,7 @@ import { pool } from '@/lib/db'
 import { authorizeApiRequest } from '@/lib/api-permission-guard'
 import { hasPermission } from '@/lib/permissions'
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'time_entries.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -52,4 +54,6 @@ export async function GET(request: NextRequest) {
     console.error('Time entry options GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load time entry options' }, { status: 500 })
   }
+
+  })
 }

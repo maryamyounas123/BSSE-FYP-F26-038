@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -8,6 +9,7 @@ import { authorizeApiRequest } from '@/lib/api-permission-guard'
 type RouteContext = { params: Promise<{ id: string }> }
 
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'scenarios.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -37,4 +39,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     console.error('Scenario DELETE error:', error)
     return NextResponse.json({ success: false, message: 'Failed to delete scenario' }, { status: 500 })
   }
+
+  })
 }

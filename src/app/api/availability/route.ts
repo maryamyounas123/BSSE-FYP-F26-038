@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { GET as getCapacityForecast } from '../capacity/route'
 
@@ -10,6 +11,7 @@ function currentMonday(): string {
 }
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'capacity.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -28,5 +30,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     ...body,
     forecast: (body.forecast ?? []).filter((item) => item.department?.toLowerCase() === team.toLowerCase()),
+  })
+
   })
 }

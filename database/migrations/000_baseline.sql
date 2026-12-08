@@ -1,3 +1,36 @@
+-- AUTO-GENERATED SEQUENCES FOR CLEAN BOOTSTRAP
+CREATE SEQUENCE IF NOT EXISTS public.allocations_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.audit_events_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.auth_sessions_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.budget_change_requests_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.capacity_alert_resolutions_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.demand_request_history_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.demand_requests_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.employees_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.generated_reports_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.holidays_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.import_runs_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.leaves_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.notifications_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.overload_rules_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.password_reset_tokens_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.projects_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.recommendation_request_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.recommendation_result_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.recommendation_skill_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.requirement_skills_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.skills_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.staffing_decision_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.team_assignment_allocation_links_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.team_assignments_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.team_requirements_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.tenant_invites_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.tenants_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.users_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.weekly_time_entries_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.what_if_scenarios_id_seq;
+CREATE SEQUENCE IF NOT EXISTS public.workspace_custom_roles_id_seq;
+
 -- PortfolioIQ Baseline Schema Export
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 

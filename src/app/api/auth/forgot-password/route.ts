@@ -1,7 +1,8 @@
+import { withRequestTenant } from '@/lib/auth'
 import { createHash, randomBytes } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { hasSameOrigin } from '@/lib/auth'
-import { pool, runWithAuthLookup, setTenantDbContext } from '@/lib/db'
+import { pool, runWithAuthLookup, setTenantDbContext, runWithPublicDbContext } from '@/lib/db'
 import { writeAuditEvent } from '@/lib/audit'
 import { sendPasswordResetEmail } from '@/lib/mail'
 import { clientIp, isRateLimited } from '@/lib/rate-limit'
@@ -14,6 +15,8 @@ const forgotSchema = z.object({
 const RESET_DURATION_MS = 30 * 60 * 1000
 
 export async function POST(request: NextRequest) {
+  return runWithPublicDbContext(async () => {
+  return withRequestTenant(request, async () => {
   if (!hasSameOrigin(request)) {
     return NextResponse.json({ message: 'Invalid request origin' }, { status: 403 })
   }
@@ -91,4 +94,7 @@ export async function POST(request: NextRequest) {
     console.error('Forgot password error:', error)
     return NextResponse.json({ message: 'Unable to process request' }, { status: 500 })
   }
+
+  })
+  })
 }

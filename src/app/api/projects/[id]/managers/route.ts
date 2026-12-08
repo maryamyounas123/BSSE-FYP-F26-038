@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -28,6 +29,7 @@ async function projectInTenant(projectId: number, tenantId: number): Promise<boo
 
 // GET: list Project Managers assigned to this project
 export async function GET(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'projects.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -56,10 +58,13 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
     console.error('Project managers GET error:', error)
     return NextResponse.json({ message: 'Failed to load project managers' }, { status: 500 })
   }
+
+  })
 }
 
 // POST: assign a Project Manager to this project (Admin / Portfolio Manager only)
 export async function POST(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'projects.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -117,10 +122,13 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     console.error('Project managers POST error:', error)
     return NextResponse.json({ message: 'Failed to assign project manager' }, { status: 500 })
   }
+
+  })
 }
 
 // DELETE: remove a Project Manager from this project  (?user_id=2)
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'projects.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -155,4 +163,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     console.error('Project managers DELETE error:', error)
     return NextResponse.json({ message: 'Failed to remove project manager' }, { status: 500 })
   }
+
+  })
 }

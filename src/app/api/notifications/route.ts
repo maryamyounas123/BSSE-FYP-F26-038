@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth'
@@ -5,6 +6,7 @@ import { pool } from '@/lib/db'
 
 import { authorizeApiRequest } from '@/lib/api-permission-guard'
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'dashboard.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -32,4 +34,6 @@ export async function GET(request: NextRequest) {
     console.error('Notifications GET error:', error)
     return NextResponse.json({ message: 'Failed to load notifications' }, { status: 500 })
   }
+
+  })
 }

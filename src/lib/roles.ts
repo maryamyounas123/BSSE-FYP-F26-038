@@ -23,6 +23,6 @@ export function requiresEmployeeProfile(role: WorkspaceRole): boolean {
   return EMPLOYEE_PROFILE_REQUIRED_ROLES.includes(role)
 }
 
-export function isWorkspaceRole(value: unknown): value is WorkspaceRole {
-  return typeof value === 'string' && value.trim().length >= 2 && value.trim().length <= 60 && /^[\p{L}\p{N}][\p{L}\p{N} &'().-]*$/u.test(value)
+export function isWorkspaceRole(role: unknown): role is WorkspaceRole {
+  return typeof role === 'string' && (WORKSPACE_ROLES as readonly string[]).includes(role)
 }

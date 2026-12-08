@@ -1,8 +1,9 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin, isManager } from '@/lib/auth'
-import { pool, setTenantDbContext } from '@/lib/db'
+import { pool } from '@/lib/db'
 import { writeAuditEvent } from '@/lib/audit'
 import type { PoolClient } from 'pg'
 import {
@@ -40,13 +41,14 @@ const weekSchema = z.string().date()
 
 // GET: Fetch allocations
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'allocations.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
   try {
     const user = await getAuthUser(request)
     if (!user) return NextResponse.json({ message: 'Authentication required' }, { status: 401 })
-    setTenantDbContext(user.tenantId)
+
     if (!isManager(user.role) && user.employeeId === null) {
       return NextResponse.json({ message: 'Employee profile is not linked to this account' }, { status: 403 })
     }
@@ -181,10 +183,13 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     )
   }
+
+  })
 }
 
 // POST: Create or update an allocation
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'allocations.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -198,8 +203,6 @@ export async function POST(request: NextRequest) {
   try {
     const user = await getAuthUser(request)
     if (!user) return NextResponse.json({ message: 'Authentication required' }, { status: 401 })
-    setTenantDbContext(user.tenantId)
-    
 
     let body: unknown
 
@@ -359,9 +362,10 @@ export async function POST(request: NextRequest) {
     for (const [week, requestedHours] of weeklyHours) {
       const snapshot = snapshotByWeek.get(week)
       const sameProjectRows = existingByWeek.get(week) ?? []
+      const sameProjectHours = sameProjectRows.reduce((sum, row) => sum + row.hours, 0)
       const alreadyBooked = snapshot?.booked_hours ?? 0
-const effectiveCapacity = snapshot?.effective_capacity ?? weeklyCapacity
-const availableHours = availableForAllocation(effectiveCapacity, alreadyBooked)
+      const effectiveCapacity = snapshot?.effective_capacity ?? weeklyCapacity
+      const availableHours = availableForAllocation(effectiveCapacity, alreadyBooked, sameProjectHours)
 
       if (sameProjectRows.length > 1 || requestedHours > availableHours) {
         await client.query('ROLLBACK')
@@ -394,11 +398,11 @@ const availableHours = availableForAllocation(effectiveCapacity, alreadyBooked)
       const result = existingRows.length
         ? await client.query(
             `UPDATE allocations
- SET allocation_hours = allocation_hours + $1
- WHERE id = $2 AND tenant_id = $3
- RETURNING id, tenant_id, employee_id, project_id, allocation_hours,
-           TO_CHAR(week_start, 'YYYY-MM-DD') AS week_start, created_at`,
-[requestedHours, existingRows[0].id, tenantId]
+             SET allocation_hours = $1
+             WHERE id = $2 AND tenant_id = $3
+             RETURNING id, tenant_id, employee_id, project_id, allocation_hours,
+                       TO_CHAR(week_start, 'YYYY-MM-DD') AS week_start, created_at`,
+            [requestedHours, existingRows[0].id, tenantId]
           )
         : await client.query(
             `INSERT INTO allocations
@@ -424,8 +428,8 @@ const availableHours = availableForAllocation(effectiveCapacity, alreadyBooked)
         success: true,
         warnings,
         message: updated
-  ? 'Allocation hours added successfully'
-  : 'Allocation created successfully',
+          ? 'Allocation updated successfully'
+          : 'Allocation created successfully',
         allocation: savedAllocations[0],
         allocations: savedAllocations,
         updated,
@@ -458,4 +462,6 @@ const availableHours = availableForAllocation(effectiveCapacity, alreadyBooked)
     client?.release()
     releaseEmployeeMutex?.()
   }
+
+  })
 }

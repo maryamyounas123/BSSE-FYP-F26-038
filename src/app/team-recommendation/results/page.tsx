@@ -1,4 +1,3 @@
-
 'use client'
 
 import { Suspense, useEffect, useMemo, useState } from 'react'
@@ -527,6 +526,23 @@ function RecommendationResults() {
     setError(null)
 
     try {
+      const todayIso = new Date().toISOString().slice(0, 10)
+      let nextStart = overrides.start ?? requirement.delivery_start
+      let nextEnd = overrides.end ?? requirement.delivery_end
+
+      if (nextStart < todayIso) {
+        const spanDays = Math.max(
+          7,
+          Math.round(
+            (Date.parse(`${nextEnd}T00:00:00Z`) - Date.parse(`${nextStart}T00:00:00Z`)) / 86400000,
+          ),
+        )
+        nextStart = todayIso
+        const shiftedEnd = new Date(`${todayIso}T00:00:00.000Z`)
+        shiftedEnd.setUTCDate(shiftedEnd.getUTCDate() + spanDays)
+        nextEnd = shiftedEnd.toISOString().slice(0, 10)
+      }
+
       const response = await fetch('/api/team-recommendations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -534,8 +550,8 @@ function RecommendationResults() {
           project_id: requirement.project_id,
           headcount: requirement.headcount,
           budget_cap: overrides.budget ?? requirement.budget_cap ?? null,
-          delivery_start: overrides.start ?? requirement.delivery_start,
-          delivery_end: overrides.end ?? requirement.delivery_end,
+          delivery_start: nextStart,
+          delivery_end: nextEnd,
           min_level: requirement.min_level ?? 1,
           must_include: requirement.must_include ?? [],
           avoid: requirement.avoid ?? [],
@@ -658,6 +674,7 @@ function RecommendationResults() {
 
     if (selectedEmployeeIds.length !== requirement.headcount) {
       setError(`Select exactly ${requirement.headcount} team members.`)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
@@ -665,6 +682,7 @@ function RecommendationResults() {
       setError(
         'Enter valid weekly hours greater than zero for every selected employee.',
       )
+      window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
@@ -697,6 +715,11 @@ function RecommendationResults() {
       if (response.status === 409 && body.requires_confirmation) {
         setWarning(body as AssignmentWarning)
         setConfirmOverride(false)
+        setTimeout(() => {
+          document
+            .getElementById('manager-review-box')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }, 50)
         return
       }
 
@@ -715,6 +738,7 @@ function RecommendationResults() {
           ? assignError.message
           : 'Could not assign team.',
       )
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     } finally {
       setAssigning(false)
     }
@@ -771,11 +795,20 @@ function RecommendationResults() {
       )}
 
       {!loading && optimizerMode === 'fallback' && teams.length > 0 && (
-        <p className="mt-3 rounded-md border border-[#e8edf4] bg-[#f7f9fc] p-3 text-[9px] text-[#536782]">
-          These are alternative suggestions ranked by the standard
-          recommendation method. They are not confirmed CP-SAT optimized
-          teams.
-        </p>
+        <div
+          role="status"
+          className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#f1dfbd] bg-[#fffaf0] p-3.5 text-[9.5px] text-[#805515]"
+        >
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#b7791f]" />
+          <div>
+            <p className="font-semibold text-[#805515]">
+              CP-SAT Solver Offline — Showing Standard Heuristic Fallback
+            </p>
+            <p className="mt-0.5 leading-relaxed">
+              The Python OR-Tools optimization service could not be reached. Budget caps, minimum skill levels, and must-include/avoid rules are not strictly guaranteed in fallback results.
+            </p>
+          </div>
+        </div>
       )}
 
       {!loading && confirmedInfeasibility && requirement && (
@@ -1083,7 +1116,7 @@ function RecommendationResults() {
                           key={`${index}:${line}`}
                           className="block text-[8px] leading-snug text-[#3b4f70]"
                         >
-                          • {line}
+                          - {line}
                         </span>
                       ))}
                     </span>
@@ -1215,7 +1248,10 @@ function RecommendationResults() {
           </section>
 
           {warning && (
-            <section className="mt-4 rounded-xl border border-[#f1dfbd] bg-[#fffaf0] p-4">
+            <section
+              id="manager-review-box"
+              className="mt-4 rounded-xl border border-[#f1dfbd] bg-[#fffaf0] p-4"
+            >
               <div className="flex items-start gap-2">
                 <ShieldAlert className="mt-0.5 size-4 shrink-0 text-[#b7791f]" />
 

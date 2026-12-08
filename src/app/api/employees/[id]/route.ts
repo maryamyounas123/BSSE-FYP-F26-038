@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 
 import { unstable_rethrow } from 'next/navigation'
 
@@ -41,6 +42,7 @@ export async function GET(
   request: NextRequest,
   { params }: RouteContext
 ) {
+  return withRequestTenant(request, async () => {
   const apiAuthorizationError = await authorizeApiRequest(request, 'people.view')
   if (apiAuthorizationError) return apiAuthorizationError
 
@@ -63,7 +65,14 @@ export async function GET(
       )
     }
 
-    // Permission is already checked by authorizeApiRequest('people.view').
+    if (!(await canAccessEmployee(user, employeeId))) {
+      return NextResponse.json(
+        { message: 'Employee not found' },
+        { status: 404 }
+      )
+    }
+
+    // Permission and employee-level access are both checked.
     // This permission only controls profile editing/deleting.
     const canManagePeople = await hasPermission(user, 'people.manage')
 
@@ -300,12 +309,15 @@ export async function GET(
       { status: 500 }
     )
   }
+
+  })
 }
 
 export async function PUT(
   request: NextRequest,
   { params }: RouteContext
 ) {
+  return withRequestTenant(request, async () => {
   const apiAuthorizationError = await authorizeApiRequest(request, 'people.manage')
   if (apiAuthorizationError) return apiAuthorizationError
 
@@ -513,6 +525,8 @@ export async function PUT(
   } finally {
     releaseEmployeeMutex?.()
   }
+
+  })
 }
 
 // DELETE: Delete employee
@@ -520,6 +534,7 @@ export async function DELETE(
   request: NextRequest,
   { params }: RouteContext
 ) {
+  return withRequestTenant(request, async () => {
   const apiAuthorizationError = await authorizeApiRequest(request, 'people.manage')
   if (apiAuthorizationError) return apiAuthorizationError
 
@@ -632,4 +647,6 @@ export async function DELETE(
       { status: 500 }
     )
   }
+
+  })
 }

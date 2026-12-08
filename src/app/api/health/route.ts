@@ -1,8 +1,10 @@
 
 import { connection, NextResponse } from 'next/server'
-import { pool } from '@/lib/db'
+import { pool, runWithPublicDbContext } from '@/lib/db'
 
 export async function GET() {
+  return runWithPublicDbContext(async () => {
+  
   await connection()
   try {
     await pool.query('SELECT 1')
@@ -22,4 +24,6 @@ export async function GET() {
       { status: 500 }
     )
   }
+
+    })
 }

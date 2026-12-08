@@ -42,6 +42,7 @@ export default function CostPage() {
   const [projectId, setProjectId] = useState('')
   const [rangeWeeks, setRangeWeeks] = useState<12 | 24>(12)
   const [loadingPlan, setLoadingPlan] = useState(true)
+  const [projectedFinalCost, setProjectedFinalCost] = useState<number | null>(null)
   const [selected, setSelected] = useState<ChangeRequest | null>(null)
   const [open, setOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
@@ -87,6 +88,20 @@ export default function CostPage() {
       .finally(() => { if (active) setLoadingPlan(false) })
     return () => { active = false }
   }, [rangeWeeks])
+
+  useEffect(() => {
+    if (!projectId) return
+    let active = true
+    fetch(`/api/projects/${encodeURIComponent(projectId)}/predict-risk`)
+      .then((res) => res.json())
+      .then((body) => {
+        if (active && body.success && body.prediction?.projected_final_cost != null) {
+          setProjectedFinalCost(Number(body.prediction.projected_final_cost))
+        }
+      })
+      .catch(() => undefined)
+    return () => { active = false }
+  }, [projectId])
 
   const project = projects.find((item) => String(item.id) === projectId) ?? null
   const projectWeeks = useMemo(() => weeks.filter((week) => String(week.project_id) === projectId), [weeks, projectId])
@@ -149,7 +164,14 @@ export default function CostPage() {
   return (
     <AppShell active="Projects">
       <div className="mx-auto max-w-[1120px] px-5 py-7 md:px-7">
-        <ProjectHeader title="Plan vs actual" subtitle="Compare planned allocations against approved weekly hours. Monetary actual cost is not available because no employee cost rates are stored." activeTab="Cost" projectName={project?.name ?? 'Projects'} projectHref={project ? `/projects/overview?project_id=${project.id}` : '/projects'} action={can('budget.manage') ? <button className={primaryBtn} onClick={() => setOpen(true)} disabled={!project}>Request budget change</button> : undefined} />
+        <ProjectHeader
+          title="Plan vs actual & cost forecast"
+          subtitle="Compare planned allocations against approved weekly hours, approved budget baseline, and ML-projected final cost."
+          activeTab="Cost"
+          projectName={project?.name ?? 'Projects'}
+          projectHref={project ? `/projects/overview?project_id=${project.id}` : '/projects'}
+          action={can('budget.manage') ? <button className={primaryBtn} onClick={() => setOpen(true)} disabled={!project}>Request budget change</button> : undefined}
+        />
         {error && <p role="alert" className="mt-4 rounded-md border border-[#f1d3d7] bg-[#fff5f6] p-2 text-[10px] text-[#a12d3a]">{error}</p>}
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <label className="block min-w-[260px] flex-1 text-[9px] font-semibold text-[#102a55]">Project
@@ -165,10 +187,11 @@ export default function CostPage() {
           </label>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-4">
           {[
             { title: 'Approved budget', value: money(project?.budget === null || project?.budget === undefined ? null : Number(project.budget)), sub: 'Current project baseline' },
-            { title: 'Planned hours', value: `${planned.toLocaleString()}h`, sub: `Allocations across the displayed ${rangeWeeks} weeks` },
+            { title: 'Projected final cost', value: money(projectedFinalCost), sub: 'ML spend & burn rate forecast' },
+            { title: 'Planned hours', value: `${planned.toLocaleString()}h`, sub: `Allocations across ${rangeWeeks} weeks` },
             { title: 'Approved actual hours', value: `${actual.toLocaleString()}h`, sub: 'Approved weekly hours only' },
           ].map((item) => <div key={item.title} className={cardCls}><p className="text-[10px] font-medium text-[#3b4f70]">{item.title}</p><p className="mt-2 text-[20px] font-semibold tracking-[-.03em] text-[#102a55]">{item.value}</p><p className="mt-1 text-[9px] text-[#71809a]">{item.sub}</p></div>)}
         </div>

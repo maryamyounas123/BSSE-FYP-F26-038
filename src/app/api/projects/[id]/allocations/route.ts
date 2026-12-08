@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { GET as getAllocations } from '../../../allocations/route'
 
@@ -5,6 +6,7 @@ import { authorizeApiRequest } from '@/lib/api-permission-guard'
 type RouteContext = { params: Promise<{ id: string }> }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'allocations.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -17,4 +19,6 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
   const url = new URL(request.url)
   url.searchParams.set('project_id', String(projectId))
   return getAllocations(new NextRequest(url, { headers: request.headers, method: 'GET' }))
+
+  })
 }

@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
@@ -12,9 +13,11 @@ import {
 } from '@/lib/team-scoring'
 import {
   canAccessProject,
+  getAssignedEmployeeIds,
   getAssignedProjectIds,
 } from '@/lib/project-access'
 import { authorizeApiRequest } from '@/lib/api-permission-guard'
+import { hasPermission } from '@/lib/permissions'
 import {
   callSolver,
   levelToNum,
@@ -35,6 +38,32 @@ type PersistedTeam = {
 const MAX_EMPLOYEES = 500
 const DELAY_BUFFER_WEEKS = 12
 
+/** Solver rejects skill names that differ only by case/whitespace; merge them, keeping the highest level. */
+function dedupeEmployeeSkills(skills: Record<string, number>): Record<string, number> {
+  const out = new Map<string, [string, number]>()
+  for (const [name, level] of Object.entries(skills)) {
+    const clean = name.trim()
+    if (!clean) continue
+    const key = clean.toLowerCase()
+    const prev = out.get(key)
+    const lvl = Math.min(5, Math.max(1, Math.round(level) || 1))
+    if (!prev || lvl > prev[1]) out.set(key, [clean, lvl])
+  }
+  return Object.fromEntries(Array.from(out.values()))
+}
+
+function dedupeRequiredSkills(
+  skills: { name: string; required_level: number }[],
+): { name: string; required_level: number }[] {
+  const out = new Map<string, { name: string; required_level: number }>()
+  for (const s of skills) {
+    const key = s.name.toLowerCase()
+    const prev = out.get(key)
+    if (!prev || s.required_level > prev.required_level) out.set(key, s)
+  }
+  return Array.from(out.values())
+}
+
 const requirementSchema = z.object({
   project_id: z.number().int().positive(),
   headcount: z.number().int().min(1).max(20),
@@ -45,6 +74,7 @@ const requirementSchema = z.object({
   must_include: z.array(z.number().int().positive()).max(20).default([]),
   avoid: z.array(z.number().int().positive()).max(100).default([]),
   hours_per_week: z.number().positive().max(80).nullable().default(null),
+  exact_headcount: z.boolean().default(true),
   skills: z.array(z.object({
     name: z.string().trim().min(1).max(100),
     required_level: z.enum([
@@ -69,6 +99,7 @@ const requirementSchema = z.object({
 })
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
   const apiAuthorizationError = await authorizeApiRequest(
     request,
     'team_recommendations.view',
@@ -83,6 +114,8 @@ export async function GET(request: NextRequest) {
     )
   }
 
+  const canViewBudget = await hasPermission(user, 'budget.view')
+
   const client: PoolClient = await pool.connect()
 
   try {
@@ -93,7 +126,10 @@ export async function GET(request: NextRequest) {
     )
 
     const assignedProjectIds = await getAssignedProjectIds(user, client)
-    const requirementId = new URL(request.url).searchParams.get('requirement_id')
+    const assignedEmployeeIds = await getAssignedEmployeeIds(user)
+    const searchParams = new URL(request.url).searchParams
+    const requirementId = searchParams.get('requirement_id')
+    const exactHeadcountParam = searchParams.get('exact_headcount')
 
     if (!requirementId) {
       const [projects, skills, employees] = await Promise.all([
@@ -111,9 +147,10 @@ export async function GET(request: NextRequest) {
           `SELECT id, name, role
            FROM employees
            WHERE tenant_id = $1
+             AND ($2::integer[] IS NULL OR id = ANY($2::integer[]))
            ORDER BY name
            LIMIT ${MAX_EMPLOYEES}`,
-          [user.tenantId],
+          [user.tenantId, assignedEmployeeIds],
         ),
       ])
 
@@ -191,6 +228,7 @@ export async function GET(request: NextRequest) {
         extraRow?.hours_per_week == null
           ? null
           : Number(extraRow.hours_per_week),
+      exact_headcount: exactHeadcountParam === 'false' ? false : true,
     }
 
     const rawRows = await client.query(
@@ -245,6 +283,7 @@ export async function GET(request: NextRequest) {
            WHERE EXTRACT(ISODOW FROM days.day) BETWEEN 1 AND 5
          ) deduction ON TRUE
          WHERE e.tenant_id = $1
+           AND ($6::integer[] IS NULL OR e.id = ANY($6::integer[]))
        ),
        availability AS (
          SELECT id,
@@ -309,6 +348,7 @@ export async function GET(request: NextRequest) {
          WHERE rs.requirement_id = $2
        ) sk ON TRUE
        WHERE e.tenant_id = $1
+         AND ($6::integer[] IS NULL OR e.id = ANY($6::integer[]))
        ORDER BY e.name
        LIMIT ${MAX_EMPLOYEES}`,
       [
@@ -317,6 +357,7 @@ export async function GET(request: NextRequest) {
         requirement.rows[0].delivery_start,
         requirement.rows[0].delivery_end,
         DELAY_BUFFER_WEEKS,
+        assignedEmployeeIds,
       ],
     )
 
@@ -356,8 +397,9 @@ export async function GET(request: NextRequest) {
     const rateResult = await client.query(
       `SELECT id, hourly_rate
        FROM employees
-       WHERE tenant_id = $1`,
-      [user.tenantId],
+       WHERE tenant_id = $1
+         AND ($2::integer[] IS NULL OR id = ANY($2::integer[]))`,
+      [user.tenantId, assignedEmployeeIds],
     )
 
     const rates = new Map<number, number | null>(
@@ -372,8 +414,9 @@ export async function GET(request: NextRequest) {
        FROM employee_skills es
        JOIN skills s ON s.id = es.skill_id
        JOIN employees e ON e.id = es.employee_id
-       WHERE e.tenant_id = $1`,
-      [user.tenantId],
+       WHERE e.tenant_id = $1
+         AND ($2::integer[] IS NULL OR e.id = ANY($2::integer[]))`,
+      [user.tenantId, assignedEmployeeIds],
     )
 
     const skillsByEmployee = new Map<number, Record<string, number>>()
@@ -397,16 +440,19 @@ export async function GET(request: NextRequest) {
      * are excluded from the solver input. Otherwise a missing rate
      * could incorrectly make an over-budget team appear affordable.
      */
+    const hasValidPositiveRate = (row: (typeof rawRows.rows)[number]) => {
+      const rate = rates.get(Number(row.id))
+      return rate != null && Number.isFinite(rate) && rate > 0
+    }
+
     const solverRows = budgetCap == null
       ? rawRows.rows
-      : rawRows.rows.filter(
-          (row) => rates.get(Number(row.id)) != null,
-        )
+      : rawRows.rows.filter(hasValidPositiveRate)
 
     const missingRateEmployeeCount =
       budgetCap == null
         ? 0
-        : rawRows.rows.length - solverRows.length
+        : rawRows.rows.filter((row) => !hasValidPositiveRate(row)).length
 
     const payload: SolverPayload = {
       employees: solverRows.map((row) => ({
@@ -416,14 +462,16 @@ export async function GET(request: NextRequest) {
         hourly_rate: rates.get(Number(row.id)) ?? 0,
         weekly_capacity: Number(row.weekly_capacity) || 40,
         free_hours: ((row.free_series ?? []) as number[]).map(Number),
-        skills: skillsByEmployee.get(Number(row.id)) ?? {},
+        skills: dedupeEmployeeSkills(skillsByEmployee.get(Number(row.id)) ?? {}),
       })),
-      skills: skills.rows.map((row) => ({
-        name: row.name,
-        required_level: Math.max(1, levelToNum(row.required_level)),
-      })),
+      skills: dedupeRequiredSkills(
+        skills.rows.map((row) => ({
+          name: String(row.name).trim(),
+          required_level: Math.max(1, levelToNum(row.required_level)),
+        })),
+      ),
       headcount,
-      exact_headcount: true,
+      exact_headcount: constraints.exact_headcount,
       budget_cap: budgetCap,
       min_level: constraints.min_level,
       must_include: constraints.must_include,
@@ -460,9 +508,10 @@ export async function GET(request: NextRequest) {
         team.members.map((member) => [member.id, member]),
       )
 
-      const allRatesKnown = team.member_ids.every(
-        (memberId) => rates.get(memberId) != null,
-      )
+      const allRatesKnown = team.member_ids.every((memberId) => {
+        const rate = rates.get(memberId)
+        return rate != null && Number.isFinite(rate) && rate > 0
+      })
 
       return {
         id,
@@ -660,13 +709,49 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    const responseTeams = canViewBudget
+      ? teams
+      : teams.map((team) => {
+          const {
+            cost,
+            budget_cap: hiddenBudgetCap,
+            within_budget,
+            ...safeTeam
+          } = team
+
+          if (!Array.isArray(team.members)) return safeTeam
+
+          return {
+            ...safeTeam,
+            members: team.members.map((member) => {
+              const {
+                hourly_rate,
+                cost: memberCost,
+                ...safeMember
+              } = member as Record<string, unknown>
+
+              return safeMember
+            }),
+          }
+        })
+
+    const responseFeasibility = canViewBudget
+      ? feasibility
+      : (() => {
+          const {
+            missing_hourly_rate_people,
+            ...safeFeasibility
+          } = feasibility
+          return safeFeasibility
+        })()
+
     await client.query('COMMIT')
 
     return NextResponse.json({
       success: true,
       requirement: {
         ...requirement.rows[0],
-        budget_cap: budgetCap,
+        budget_cap: canViewBudget ? budgetCap : null,
         min_level: constraints.min_level,
         must_include: constraints.must_include,
         avoid: constraints.avoid,
@@ -674,9 +759,9 @@ export async function GET(request: NextRequest) {
       },
       skills: skills.rows,
       candidates,
-      teams,
-      feasibility,
-      infeasibility,
+      teams: responseTeams,
+      feasibility: responseFeasibility,
+      infeasibility: canViewBudget ? infeasibility : null,
       solver: solverInfo,
       best_employee: candidates[0] ?? null,
     })
@@ -702,9 +787,12 @@ export async function GET(request: NextRequest) {
   } finally {
     client.release()
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
   const apiAuthorizationError = await authorizeApiRequest(
     request,
     'team_recommendations.assign',
@@ -751,6 +839,14 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  const canViewBudget = await hasPermission(user, 'budget.view')
+
+  if (!canViewBudget && validation.data.budget_cap !== null) {
+    return NextResponse.json(
+      { message: 'You do not have permission to set a budget cap' },
+      { status: 403 },
+    )
+  }
   const client: PoolClient = await pool.connect()
 
   try {
@@ -761,6 +857,7 @@ export async function POST(request: NextRequest) {
     )
 
     const value = validation.data
+    const assignedEmployeeIds = await getAssignedEmployeeIds(user)
 
     if (!(await canAccessProject(user, value.project_id, client))) {
       await client.query('ROLLBACK')
@@ -812,8 +909,9 @@ export async function POST(request: NextRequest) {
         `SELECT id
          FROM employees
          WHERE tenant_id = $1
-           AND id = ANY($2::integer[])`,
-        [user.tenantId, referenced],
+           AND id = ANY($2::integer[])
+           AND ($3::integer[] IS NULL OR id = ANY($3::integer[]))`,
+        [user.tenantId, referenced, assignedEmployeeIds],
       )
 
       if (found.rowCount !== referenced.length) {
@@ -821,7 +919,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             message:
-              'Must-include / avoid list has an employee outside this workspace',
+              'Must-include / avoid list contains an employee you cannot access',
           },
           { status: 400 },
         )
@@ -829,11 +927,9 @@ export async function POST(request: NextRequest) {
     }
 
     const requirement = await client.query(
-      `INSERT INTO team_requirements
-         (project_id, headcount, budget_cap, delivery_start, delivery_end)
-       VALUES ($1, $2, $3, $4, $5)
-       RETURNING id`,
-      [
+      `INSERT INTO team_requirements (tenant_id, project_id, headcount, budget_cap, delivery_start, delivery_end)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING id`, [user.tenantId, 
         value.project_id,
         value.headcount,
         value.budget_cap,
@@ -944,4 +1040,6 @@ export async function POST(request: NextRequest) {
   } finally {
     client.release()
   }
+
+  })
 }

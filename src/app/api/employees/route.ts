@@ -1,4 +1,5 @@
-﻿import { unstable_rethrow } from 'next/navigation'
+import { withRequestTenant } from '@/lib/auth'
+import { unstable_rethrow } from 'next/navigation'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin, isManager } from '@/lib/auth'
@@ -23,6 +24,7 @@ const dateSchema = z.string().date()
 
 // GET: Fetch employees with weekly availability
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'people.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -105,6 +107,12 @@ export async function GET(request: NextRequest) {
 
       LEFT JOIN employee_skills es
         ON es.employee_id = e.id
+       AND EXISTS (
+         SELECT 1
+         FROM employees skill_employee
+         WHERE skill_employee.id = es.employee_id
+           AND skill_employee.tenant_id = e.tenant_id
+       )
 
       LEFT JOIN skills s
         ON s.id = es.skill_id
@@ -168,10 +176,13 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     )
   }
+
+  })
 }
 
 // POST: Create employee
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'people.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -257,4 +268,6 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     )
   }
+
+  })
 }

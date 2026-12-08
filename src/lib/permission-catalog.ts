@@ -81,7 +81,7 @@ export function defaultRolePermissions(role: UserRole): readonly PermissionKey[]
 export function permissionForPage(pathname: string): PermissionKey | null {
   const path = pathname.split('?')[0].replace(/\/+$/, '') || '/'
   if (path === '/permissions') return null // Admin-only management surface
-  if (path === '/dashboard') return 'dashboard.view'
+  if (path.startsWith('/dashboard')) return 'dashboard.view'
   if (path === '/projects/cost') return 'budget.view'
   if (path === '/projects/weekly-status') return 'reports.view'
   if (path === '/projects/team-allocation') return 'allocations.view'

@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -25,6 +26,7 @@ function parseId(value: string): number | null {
 }
 
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'holidays.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -103,9 +105,12 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
   } finally {
     client.release()
   }
+
+  })
 }
 
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'holidays.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -158,4 +163,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
   } finally {
     client.release()
   }
+
+  })
 }

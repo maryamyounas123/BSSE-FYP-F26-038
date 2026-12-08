@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin, isManager } from '@/lib/auth'
@@ -21,6 +22,7 @@ function isMonday(value: string) {
 }
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'time_entries.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -59,9 +61,12 @@ export async function GET(request: NextRequest) {
     console.error('Time entries GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load weekly hours' }, { status: 500 })
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'time_entries.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -159,4 +164,6 @@ export async function POST(request: NextRequest) {
     console.error('Time entries POST error:', error)
     return NextResponse.json({ success: false, message: 'Failed to save weekly hours' }, { status: 500 })
   }
+
+  })
 }

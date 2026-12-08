@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin, isManager } from '@/lib/auth'
@@ -5,7 +6,8 @@ import { pool } from '@/lib/db'
 import type { PoolClient } from 'pg'
 import { z } from 'zod'
 import { authorizeApiRequest } from '@/lib/api-permission-guard'
-import { canAccessProject, getAssignedProjectIds } from '@/lib/project-access'
+import { hasPermission } from '@/lib/permissions'
+import { canAccessProject, getAssignedEmployeeIds, getAssignedProjectIds } from '@/lib/project-access'
 import {
   getCapacitySnapshots,
   lockEmployeesByIds,
@@ -67,6 +69,7 @@ function dateOnly(value: string | Date): string {
 }
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
   const authError = await authorizeApiRequest(
     request,
     'team_recommendations.view',
@@ -80,6 +83,8 @@ export async function GET(request: NextRequest) {
       { status: 401 },
     )
   }
+
+  const canViewBudget = await hasPermission(user, 'budget.view')
 
   const client: PoolClient = await pool.connect()
 
@@ -133,7 +138,10 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      assignments: result.rows,
+      assignments: result.rows.map((row) => ({
+        ...row,
+        budget_cap: canViewBudget ? row.budget_cap : null,
+      })),
     })
   } catch (error) {
     unstable_rethrow(error)
@@ -157,9 +165,12 @@ export async function GET(request: NextRequest) {
   } finally {
     client.release()
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
   const authError = await authorizeApiRequest(
     request,
     'team_recommendations.assign',
@@ -180,6 +191,8 @@ export async function POST(request: NextRequest) {
       { status: 401 },
     )
   }
+
+  const canViewBudget = await hasPermission(user, 'budget.view')
 
   let body: unknown
 
@@ -274,6 +287,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { message: 'Team requirement not found' },
         { status: 404 },
+      )
+    }
+
+    const assignedEmployeeIds = await getAssignedEmployeeIds(user)
+
+    const inaccessibleEmployeeIds = employeeIds.filter(
+      (id) =>
+        assignedEmployeeIds !== null &&
+        !assignedEmployeeIds.includes(id),
+    )
+
+    if (inaccessibleEmployeeIds.length > 0) {
+      await client.query('ROLLBACK')
+      return NextResponse.json(
+        { message: 'You cannot assign one or more selected employees' },
+        { status: 403 },
       )
     }
 
@@ -413,37 +442,33 @@ export async function POST(request: NextRequest) {
     }
 
     /*
-     * Enforce the requested weekly team hours.
-     * This is the sum of the selected team's allocation hours in each week.
+     * Enforce requested weekly hours per person, matching the optimizer.
      */
     if (hoursPerWeek != null) {
-      const insufficientWeeks = expectedWeeks
-        .map((week) => {
-          const total = employeeIds.reduce(
-            (sum, employeeId) =>
-              sum +
-              (allocationMap.get(`${employeeId}:${week}`) ?? 0),
-            0,
-          )
+      const insufficientAllocations = employeeIds.flatMap(
+        (employeeId) =>
+          expectedWeeks
+            .map((week) => ({
+              employee_id: employeeId,
+              week_start: week,
+              requested_hours: hoursPerWeek,
+              allocated_hours: Number(
+                (allocationMap.get(`${employeeId}:${week}`) ?? 0).toFixed(2),
+              ),
+            }))
+            .filter(
+              (item) =>
+                item.allocated_hours + 0.0001 < item.requested_hours,
+            ),
+      )
 
-          return {
-            week_start: week,
-            requested_hours: hoursPerWeek,
-            allocated_hours: Number(total.toFixed(2)),
-          }
-        })
-        .filter(
-          (week) =>
-            week.allocated_hours + 0.0001 < week.requested_hours,
-        )
-
-      if (insufficientWeeks.length) {
+      if (insufficientAllocations.length) {
         await client.query('ROLLBACK')
         return NextResponse.json(
           {
             message:
-              'The selected team allocation is below the requested weekly hours',
-            insufficient_weeks: insufficientWeeks,
+              'Each selected employee must meet the requested weekly hours',
+            insufficient_allocations: insufficientAllocations,
           },
           { status: 409 },
         )
@@ -492,9 +517,10 @@ export async function POST(request: NextRequest) {
       await client.query('ROLLBACK')
       return NextResponse.json(
         {
-          message:
-            'Cannot validate the budget because one or more selected employees have no valid positive hourly rate',
-          employees_missing_hourly_rate: missingRateEmployees,
+          message: canViewBudget
+            ? 'Cannot validate the budget because one or more selected employees have no valid positive hourly rate'
+            : 'The selected team cannot be validated against the requirement constraints',
+          ...(canViewBudget ? { employees_missing_hourly_rate: missingRateEmployees } : {}),
         },
         { status: 409 },
       )
@@ -531,10 +557,14 @@ export async function POST(request: NextRequest) {
       await client.query('ROLLBACK')
       return NextResponse.json(
         {
-          message: 'The selected team exceeds the approved budget cap',
-          budget_cap: budgetCap,
-          estimated_cost: Math.round(chosenCost),
-          excess: Math.round(chosenCost - budgetCap),
+          message: canViewBudget
+            ? 'The selected team exceeds the approved budget cap'
+            : 'The selected team cannot be assigned because it does not satisfy the requirement constraints',
+          ...(canViewBudget ? {
+            budget_cap: budgetCap,
+            estimated_cost: Math.round(chosenCost),
+            excess: Math.round(chosenCost - budgetCap),
+          } : {}),
         },
         { status: 409 },
       )
@@ -560,6 +590,8 @@ export async function POST(request: NextRequest) {
       [requirement_id, employeeIds],
     )
 
+    const employeesWithRequiredSkills = new Set<number>()
+
     const skillGroups = new Map<
       string,
       {
@@ -578,6 +610,18 @@ export async function POST(request: NextRequest) {
 
       if (row.employee_level !== null) {
         group.employeeLevels.push(String(row.employee_level))
+
+        const requiredRank = Math.max(
+          levelRank(String(row.required_level ?? 'Junior')),
+          minLevel,
+        )
+
+        if (
+          row.employee_id !== null &&
+          levelRank(String(row.employee_level)) >= requiredRank
+        ) {
+          employeesWithRequiredSkills.add(Number(row.employee_id))
+        }
       }
 
       skillGroups.set(name, group)
@@ -600,6 +644,26 @@ export async function POST(request: NextRequest) {
         required_level: value.requiredLevel,
         minimum_level: minLevel,
       }))
+
+    const employeesMissingRequiredSkills = employeeIds.filter(
+      (employeeId) => !employeesWithRequiredSkills.has(employeeId),
+    )
+
+    if (
+      skillGroups.size > 0 &&
+      employeesMissingRequiredSkills.length > 0
+    ) {
+      await client.query('ROLLBACK')
+      return NextResponse.json(
+        {
+          message:
+            'Every selected employee must have at least one required skill at the requested minimum level',
+          employees_missing_required_skills:
+            employeesMissingRequiredSkills,
+        },
+        { status: 409 },
+      )
+    }
 
     // Only allocations tracked by this requirement can be replaced or removed.
     const oldLinks = await client.query(
@@ -1019,8 +1083,8 @@ export async function POST(request: NextRequest) {
       warnings,
       missing_skills: missingSkills,
       override_confirmed: confirm_override,
-      estimated_cost: chosenCost,
-      budget_cap: budgetCap,
+      estimated_cost: canViewBudget ? chosenCost : null,
+      budget_cap: canViewBudget ? budgetCap : null,
     })
   } catch (error) {
     unstable_rethrow(error)
@@ -1044,4 +1108,6 @@ export async function POST(request: NextRequest) {
   } finally {
     client.release()
   }
+
+  })
 }

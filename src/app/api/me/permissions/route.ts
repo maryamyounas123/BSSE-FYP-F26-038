@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth'
@@ -9,6 +10,7 @@ import {
 import { authorizeApiRequest } from '@/lib/api-permission-guard'
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
   const authorizationError = await authorizeApiRequest(request)
   if (authorizationError) return authorizationError
 
@@ -94,4 +96,6 @@ export async function GET(request: NextRequest) {
       { status: 500 },
     )
   }
+
+  })
 }

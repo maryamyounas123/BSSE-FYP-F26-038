@@ -1,6 +1,7 @@
+import { withRequestTenant } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { authenticatePassword, hasSameOrigin, SESSION_COOKIE } from '@/lib/auth'
-import { pool, runWithAuthLookup, setTenantDbContext } from '@/lib/db'
+import { pool, runWithAuthLookup, runWithPublicDbContext, runWithTenantDbContext } from '@/lib/db'
 import { writeAuditEvent } from '@/lib/audit'
 import { clientIp, isRateLimited, resetRateLimit } from '@/lib/rate-limit'
 import { z } from 'zod'
@@ -14,6 +15,8 @@ const loginSchema = z.object({
 }).strict()
 
 export async function POST(request: NextRequest) {
+  return runWithPublicDbContext(async () => {
+  return withRequestTenant(request, async () => {
   if (!hasSameOrigin(request)) {
     return NextResponse.json({ message: 'Invalid request origin' }, { status: 403 })
   }
@@ -54,15 +57,15 @@ if (!authenticated) {
   ))
   if (attemptedUser.rowCount) {
     const tenantId = Number(attemptedUser.rows[0].tenant_id)
-    setTenantDbContext(tenantId)
-    await writeAuditEvent(pool, {
+
+    await runWithTenantDbContext(tenantId, () => writeAuditEvent(pool, {
       tenantId,
       actorId: Number(attemptedUser.rows[0].id),
       action: 'auth.login_failed',
       entityType: 'user',
       entityId: Number(attemptedUser.rows[0].id),
       metadata: { reason: 'credentials_or_workspace_mismatch' },
-    })
+    }))
   }
   return NextResponse.json({ message: 'Email, password or role is incorrect' }, { status: 401 })
 }
@@ -72,18 +75,19 @@ if (!authenticated) {
 const tenantId = Number(authenticated.user.tenantId)
 const userId = Number(authenticated.user.id)
 
-setTenantDbContext(tenantId)
-
-await writeAuditEvent(pool, {
+await runWithTenantDbContext(tenantId, () => writeAuditEvent(pool, {
   tenantId,
   actorId: userId,
   action: 'auth.login_succeeded',
   entityType: 'user',
   entityId: userId,
   metadata: {},
-})
+}))
 
-    const response = NextResponse.json({ success: true })
+    const response = NextResponse.json(
+  { success: true },
+  { headers: { 'Cache-Control': 'no-store' } },
+)
     response.cookies.set(SESSION_COOKIE, authenticated.sessionToken, {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
@@ -96,4 +100,7 @@ await writeAuditEvent(pool, {
     console.error('Authentication POST error:', error)
     return NextResponse.json({ message: 'Unable to sign in' }, { status: 500 })
   }
+
+  })
+  })
 }

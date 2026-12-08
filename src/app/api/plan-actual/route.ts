@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth'
@@ -14,6 +15,7 @@ const querySchema = z.object({
 })
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'budget.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -94,4 +96,6 @@ export async function GET(request: NextRequest) {
     console.error('Plan vs actual GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load plan vs actual data' }, { status: 500 })
   }
+
+  })
 }

@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin, isManager } from '@/lib/auth'
@@ -18,6 +19,7 @@ function requestId(raw: string): string | null {
 }
 
 export async function GET(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'requests.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -63,9 +65,12 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
     console.error('Request GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load request' }, { status: 500 })
   }
+
+  })
 }
 
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'requests.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -156,9 +161,12 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
   } finally {
     client.release()
   }
+
+  })
 }
 
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'requests.review');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -182,4 +190,6 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     console.error('Request DELETE error:', error)
     return NextResponse.json({ success: false, message: 'Failed to delete request' }, { status: 500 })
   }
+
+  })
 }

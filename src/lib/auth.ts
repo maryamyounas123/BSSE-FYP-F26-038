@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { isWorkspaceRole, type WorkspaceRole } from '@/lib/roles'
 import { compare, hash } from 'bcryptjs'
 import type { NextRequest } from 'next/server'
-import { pool, runWithAuthLookup, setTenantDbContext } from '@/lib/db'
+import { pool, runWithAuthLookup, runWithTenantDbContext } from '@/lib/db'
 import {
   createSessionToken,
   SESSION_COOKIE,
@@ -65,30 +65,32 @@ export async function authenticatePassword(
     !isUserRole(row.role) ||
     !(await compare(password, row.password_hash))
   ) return null
-   if (expectedRole && row.role !== expectedRole) return null
+  if (expectedRole && row.role !== expectedRole) return null
   if (expectedTenantSlug && row.tenant_slug !== expectedTenantSlug) return null
+
+  const tenantId = Number(row.tenant_id)
   const sessionDurationMs = rememberMe ? REMEMBER_SESSION_DURATION_MS : SESSION_DURATION_MS
   const sessionToken = await createSessionToken({
     userId: Number(row.id),
-    tenantId: Number(row.tenant_id),
+    tenantId,
     role: row.role,
     name: row.name,
   }, sessionDurationMs)
-  setTenantDbContext(Number(row.tenant_id))
+
   const tokenHash = createHash('sha256').update(sessionToken).digest('hex')
   const expiresAt = new Date(Date.now() + sessionDurationMs)
-  await pool.query(
+  await runWithTenantDbContext(tenantId, () => pool.query(
     `INSERT INTO auth_sessions (user_id, token_hash, expires_at)
      VALUES ($1, $2, $3)`,
     [row.id, tokenHash, expiresAt],
-  )
+  ))
 
   return {
     sessionToken,
     sessionDurationMs,
     user: {
       id: Number(row.id),
-      tenantId: Number(row.tenant_id),
+      tenantId,
       tenantName: row.tenant_name,
       tenantSlug: row.tenant_slug ?? null,
       tenantLogoUrl: row.tenant_logo_url ?? null,
@@ -115,9 +117,9 @@ async function loadAuthUser(request: NextRequest): Promise<AuthUser | null> {
   if (!token) return null
   const claims = await verifySessionToken(token)
   if (!claims) return null
-  setTenantDbContext(Number(claims.tenantId))
+  const tenantId = Number(claims.tenantId)
   const tokenHash = createHash('sha256').update(token).digest('hex')
-  const result = await pool.query(
+  const result = await runWithTenantDbContext(tenantId, () => pool.query(
     `SELECT u.id, u.tenant_id, t.name AS tenant_name, t.slug AS tenant_slug, ts.logo_url AS tenant_logo_url, u.employee_id, u.name, u.email, u.role
      FROM auth_sessions s
      JOIN users u ON u.id = s.user_id
@@ -129,8 +131,8 @@ async function loadAuthUser(request: NextRequest): Promise<AuthUser | null> {
        AND u.id = $2
        AND u.tenant_id = $3
      LIMIT 1`,
-    [tokenHash, claims.userId, claims.tenantId],
-  )
+    [tokenHash, claims.userId, tenantId],
+  ))
   const row = result.rows[0]
   if (!row || !isUserRole(row.role)) return null
   return {
@@ -151,11 +153,11 @@ export async function revokeSession(request: NextRequest): Promise<void> {
   if (!token) return
   const claims = await verifySessionToken(token)
   if (!claims) return
+  const tenantId = Number(claims.tenantId)
   const tokenHash = createHash('sha256').update(token).digest('hex')
-  // Session deletion is tenant-scoped. Auth-lookup policies intentionally allow
-  // SELECT only, so logout must restore the tenant context from the signed token.
-  setTenantDbContext(Number(claims.tenantId))
-  await pool.query('DELETE FROM auth_sessions WHERE token_hash = $1 AND user_id = $2', [tokenHash, claims.userId])
+  await runWithTenantDbContext(tenantId, () =>
+    pool.query('DELETE FROM auth_sessions WHERE token_hash = $1 AND user_id = $2', [tokenHash, claims.userId]),
+  )
 }
 
 export function hasSameOrigin(request: NextRequest): boolean {
@@ -166,4 +168,12 @@ export function hasSameOrigin(request: NextRequest): boolean {
   } catch {
     return false
   }
+}
+
+export async function withRequestTenant<T>(request: NextRequest, fn: () => Promise<T>): Promise<T> {
+  const user = await getAuthUser(request)
+  if (user) {
+    return runWithTenantDbContext(user.tenantId, fn)
+  }
+  return fn()
 }

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import time
-from datetime import timedelta
+from datetime import date, timedelta
 
 from .model import Cand, Solution, prepare, solve_relaxed, solve_strict
 from .schemas import (Infeasibility, MemberOut, RecommendRequest, RecommendResponse,
@@ -89,12 +89,17 @@ def recommend(req: RecommendRequest) -> RecommendResponse:
                  for i, s in enumerate(sols)]
         return RecommendResponse(status="feasible", teams=teams,
                                  solve_ms=round((time.perf_counter() - t0) * 1000, 1))
-    infeas = analyse_infeasible(cands, req)
+    infeas = analyse_infeasible(cands, req, deadline=t0 + max(req.time_limit_s, 3.0))
     return RecommendResponse(status="infeasible", teams=[], infeasibility=infeas,
                              solve_ms=round((time.perf_counter() - t0) * 1000, 1))
 
 
-def analyse_infeasible(cands: list[Cand], req: RecommendRequest) -> Infeasibility:
+def analyse_infeasible(cands: list[Cand], req: RecommendRequest, deadline: float | None = None) -> Infeasibility:
+    def _rem(cap: float) -> float:
+        if deadline is None:
+            return cap
+        return max(0.05, min(cap, deadline - time.perf_counter()))
+
     reasons: list[str] = []
     report = skill_report(cands, req)
     lo, hi = (req.headcount if req.exact_headcount else 1), req.headcount
@@ -118,8 +123,8 @@ def analyse_infeasible(cands: list[Cand], req: RecommendRequest) -> Infeasibilit
 
     # budget diagnosis: is the problem only the budget?
     min_budget = None
-    if req.budget_cap is not None:
-        free = solve_strict(cands, req, k=1, time_limit_s=1.0, ignore_budget=True)
+    if req.budget_cap is not None and (deadline is None or time.perf_counter() < deadline):
+        free = solve_strict(cands, req, k=1, time_limit_s=_rem(0.75), ignore_budget=True)
         if free:
             min_budget = free[0].cost
             reasons.append(f"Cheapest otherwise-valid team costs PKR {_fmt(min_budget)}, above the PKR {_fmt(req.budget_cap)} budget")
@@ -130,25 +135,35 @@ def analyse_infeasible(cands: list[Cand], req: RecommendRequest) -> Infeasibilit
             type="raise_budget", budget_cap=float(min_budget),
             message=f"Raise the budget to at least PKR {_fmt(min_budget)}"))
 
-    # delay start: first week offset that makes a strict team feasible
+    # delay start: first future week offset that makes a strict team feasible
+    today = date.today()
+    duration_days = max(7, (req.delivery_end - req.delivery_start).days)
     for off in range(1, req.max_delay_weeks + 1):
-        shifted = prepare(req, start_idx=off)
-        found = solve_strict(shifted, req, k=1, time_limit_s=0.5)
+        if deadline is not None and time.perf_counter() >= deadline:
+            break
+        ns = req.delivery_start + timedelta(days=7 * off)
+        if ns < today:
+            continue
+        ne = ns + timedelta(days=duration_days)
+        shifted_req = req.model_copy(update={"delivery_start": ns, "delivery_end": ne})
+        shifted = prepare(shifted_req, start_idx=off)
+        found = solve_strict(shifted, shifted_req, k=1, time_limit_s=_rem(0.35))
         if found:
-            ns = req.delivery_start + timedelta(days=7 * off)
-            ne = req.delivery_end + timedelta(days=7 * off)
             suggestions.append(Suggestion(
                 type="delay_start", offset_weeks=off, new_start=ns, new_end=ne,
                 message=f"Start {off} week(s) later on {ns.isoformat()} - a full team is free"))
             break
 
     # reduce hours
-    if req.hours_per_week:
+    if req.hours_per_week and (deadline is None or time.perf_counter() < deadline):
         for pct in (0.75, 0.5, 0.25):
+            if deadline is not None and time.perf_counter() >= deadline:
+                break
             h = round(req.hours_per_week * pct, 1)
             if h <= 0:
                 continue
-            found = solve_strict(prepare(req, hours=h), req, k=1, time_limit_s=0.5)
+            reduced_req = req.model_copy(update={"hours_per_week": h})
+            found = solve_strict(prepare(reduced_req, hours=h), reduced_req, k=1, time_limit_s=_rem(0.35))
             if found:
                 suggestions.append(Suggestion(
                     type="reduce_hours", hours_per_week=h,
@@ -170,16 +185,17 @@ def analyse_infeasible(cands: list[Cand], req: RecommendRequest) -> Infeasibilit
     # nearest team via slack model
     nearest = None
     violations: dict = {}
-    relaxed = solve_relaxed(cands, req, time_limit=1.0)
-    if relaxed and relaxed["member_ids"]:
-        violations = {
-            "missing_skills": relaxed["missing_skills"],
-            "unavailable": [by[i].name for i in relaxed["unavailable_ids"]],
-            "headcount_shortfall": relaxed["headcount_shortfall"],
-            "over_budget": relaxed["over_budget"],
-        }
-        nearest = build_team(1, relaxed["member_ids"], relaxed["cost"], True, cands, req,
-                             violations={k: v for k, v in violations.items() if v} or {"x": 1})
+    if deadline is None or time.perf_counter() < deadline:
+        relaxed = solve_relaxed(cands, req, time_limit=_rem(0.75))
+        if relaxed and relaxed["member_ids"]:
+            violations = {
+                "missing_skills": relaxed["missing_skills"],
+                "unavailable": [by[i].name for i in relaxed["unavailable_ids"]],
+                "headcount_shortfall": relaxed["headcount_shortfall"],
+                "over_budget": relaxed["over_budget"],
+            }
+            nearest = build_team(1, relaxed["member_ids"], relaxed["cost"], True, cands, req,
+                                 violations={k: v for k, v in violations.items() if v} or {"x": 1})
     if not reasons:
         reasons.append("No team satisfies all constraints together (see nearest team for the closest option)")
 

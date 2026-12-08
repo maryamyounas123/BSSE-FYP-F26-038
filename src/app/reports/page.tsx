@@ -48,16 +48,19 @@ function snapshotRows(snapshot: Record<string, unknown>): (string | number)[][] 
     ['Period start', String(snapshot.period_start ?? '')],
     ['Period end', String(snapshot.period_end ?? '')],
     [],
-    ['Project', 'Status', 'Budget (PKR)', 'Planned hours', 'Approved actual hours'],
+    ['Project', 'Status', 'Health Status', 'Health Score (%)', 'Budget (PKR)', 'Planned hours', 'Approved actual hours', 'Health Notes'],
   ]
   const projects = Array.isArray(snapshot.projects) ? snapshot.projects as Record<string, unknown>[] : []
   for (const project of projects) {
     rows.push([
       String(project.name ?? ''),
       String(project.status ?? ''),
+      String(project.health_status ?? 'green').toUpperCase(),
+      Number(project.health_score ?? 100),
       Number(project.budget ?? 0),
       Number(project.planned_hours ?? 0),
       Number(project.actual_hours ?? 0),
+      String(project.health_reasons ?? ''),
     ])
   }
   rows.push([], ['Demand ranking'], ['Request', 'Priority score', 'Status'])
@@ -190,7 +193,7 @@ export default function ReportsPage() {
       if (report.output_format === 'print') {
         const tableRows = rows.map((row) => row.length
           ? `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
-          : '<tr class="spacer"><td colspan="5"></td></tr>',
+          : '<tr class="spacer"><td colspan="8"></td></tr>',
         ).join('')
         const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(report.report_type)}</title><style>body{font:14px Arial,sans-serif;color:#102a55;margin:40px}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin-top:24px}td{border:1px solid #dce3ed;padding:8px;text-align:left}.spacer td{border:0;height:12px;padding:0}@media print{body{margin:16mm}}</style></head><body><h1>${escapeHtml(report.report_type)}</h1><p>Generated ${escapeHtml(new Date(report.created_at).toLocaleString())}</p><table><tbody>${tableRows}</tbody></table></body></html>`
         downloadFile(`${slug}-${report.id}.html`, html, 'text/html;charset=utf-8')

@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth'
@@ -22,6 +23,7 @@ function csvCell(value: unknown): string {
 }
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'audit.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -64,4 +66,6 @@ export async function GET(request: NextRequest) {
     console.error('Audit GET error:', error)
     return NextResponse.json({ message: 'Failed to load audit events' }, { status: 500 })
   }
+
+  })
 }

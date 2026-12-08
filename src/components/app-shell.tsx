@@ -47,6 +47,9 @@ type NavSection = {
   items: NavItem[]
 }
 
+const SHELL_CACHE_KEY = 'portfolioiq_shell_cache_v1'
+const SHELL_CACHE_TTL_MS = 60_000
+
 const navSections: NavSection[] = [
   { items: [{ label: 'Home', icon: LayoutGrid, href: '/dashboard' }] },
   { title: 'Work', items: [{ label: 'Projects', icon: Folder, href: '/projects' }] },
@@ -148,48 +151,95 @@ export function AppShell({
     : []
 
   useEffect(() => {
-    let active = true
-    fetch('/api/auth/session')
-      .then(async (sessionResponse) => {
-        console.log('[AppShell] session status:', sessionResponse.status)
+    let isMounted = true
+
+    function applyShellState(
+      sessionUser: { name: string; role: UserRole; tenantName: string; tenantLogoUrl?: string | null },
+      granted: string[],
+      notifs: typeof notifications,
+    ) {
+      if (!isMounted) return
+      setUser(sessionUser)
+      setEffectivePermissions(granted)
+      setNotifications(notifs)
+
+      const currentPath = window.location.pathname
+      const requiredPermission = permissionForPage(currentPath)
+      const allowed = currentPath === '/permissions'
+        ? sessionUser.role === 'Admin'
+        : requiredPermission
+          ? granted.includes(requiredPermission)
+          : canAccessPage(sessionUser.role, currentPath)
+      if (!allowed) {
+        router.replace('/403')
+      }
+    }
+
+    try {
+      const rawCache = sessionStorage.getItem(SHELL_CACHE_KEY)
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache)
+        if (Date.now() - parsed.ts < SHELL_CACHE_TTL_MS && parsed.user) {
+          applyShellState(parsed.user, parsed.permissions ?? [], parsed.notifications ?? [])
+          return
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    Promise.all([
+      fetch('/api/auth/session'),
+      fetch('/api/me/permissions', { cache: 'no-store' }),
+      fetch('/api/notifications'),
+    ])
+      .then(async ([sessionResponse, permissionsResponse, notificationResponse]) => {
         if (sessionResponse.status === 401) {
+          sessionStorage.removeItem(SHELL_CACHE_KEY)
           router.replace('/login')
           return
         }
         if (!sessionResponse.ok) return
         const session = await sessionResponse.json()
-        console.log('[AppShell] user from session:', session.user, 'active:', active)
-        if (!active) return
-        setUser(session.user)
-        const permissionsResponse = await fetch('/api/me/permissions', { cache: 'no-store' })
+        if (!isMounted) return
+
         if (!permissionsResponse.ok) {
           router.replace('/403')
           return
         }
         const permissionData = await permissionsResponse.json()
-        const granted = Array.isArray(permissionData.permissions) ? permissionData.permissions as string[] : []
-        setEffectivePermissions(granted)
-        const currentPath = window.location.pathname
-        const requiredPermission = permissionForPage(currentPath)
-        const allowed = currentPath === '/permissions'
-          ? session.user.role === 'Admin'
-          : requiredPermission
-            ? granted.includes(requiredPermission)
-            : canAccessPage(session.user.role, currentPath)
-        if (!allowed) {
-          router.replace('/403')
-          return
+        const granted = Array.isArray(permissionData.permissions)
+          ? (permissionData.permissions as string[])
+          : []
+
+        let notifs: typeof notifications = []
+        if (notificationResponse.ok) {
+          const notificationData = await notificationResponse.json()
+          notifs = Array.isArray(notificationData.notifications)
+            ? notificationData.notifications
+            : []
         }
 
-        const notificationResponse = await fetch('/api/notifications')
-        if (!notificationResponse.ok) return
-        const notificationData = await notificationResponse.json()
-        if (!active) return
-        setNotifications(notificationData.notifications)
+        try {
+          sessionStorage.setItem(
+            SHELL_CACHE_KEY,
+            JSON.stringify({
+              ts: Date.now(),
+              user: session.user,
+              permissions: granted,
+              notifications: notifs,
+            }),
+          )
+        } catch {
+          // Ignore storage quota issues
+        }
+
+        applyShellState(session.user, granted, notifs)
       })
       .catch((error) => console.error('[AppShell] session error:', error))
+
     return () => {
-      active = false
+      isMounted = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -212,6 +262,11 @@ export function AppShell({
   }
 
   async function signOut() {
+    try {
+      sessionStorage.removeItem(SHELL_CACHE_KEY)
+    } catch {
+      // Ignore
+    }
     await fetch('/api/auth/logout', { method: 'POST' })
     router.replace('/login')
   }

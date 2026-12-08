@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -14,6 +15,7 @@ const budgetChangeSchema = z.object({
 })
 
 export async function GET(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'budget.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -48,9 +50,12 @@ export async function GET(request: NextRequest) {
     console.error('Budget change requests GET error:', error)
     return NextResponse.json({ success: false, message: 'Failed to load budget change requests' }, { status: 500 })
   }
+
+  })
 }
 
 export async function POST(request: NextRequest) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'budget.manage');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -85,4 +90,6 @@ export async function POST(request: NextRequest) {
     console.error('Budget change requests POST error:', error)
     return NextResponse.json({ success: false, message: 'Failed to submit budget change request' }, { status: 500 })
   }
+
+  })
 }

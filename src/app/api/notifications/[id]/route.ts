@@ -1,3 +1,4 @@
+import { withRequestTenant } from '@/lib/auth'
 import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser, hasSameOrigin } from '@/lib/auth'
@@ -11,6 +12,7 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  return withRequestTenant(request, async () => {
     const apiAuthorizationError = await authorizeApiRequest(request, 'dashboard.view');
     if (apiAuthorizationError) return apiAuthorizationError;
 
@@ -44,4 +46,6 @@ export async function PATCH(
     console.error('Notifications PATCH error:', error)
     return NextResponse.json({ message: 'Failed to update notification' }, { status: 500 })
   }
+
+  })
 }
