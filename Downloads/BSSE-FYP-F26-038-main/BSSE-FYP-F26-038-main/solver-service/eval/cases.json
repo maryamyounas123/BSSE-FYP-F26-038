@@ -1,0 +1,8834 @@
+[
+ {
+  "case_id": "case-01",
+  "label": "baseline small team",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      15.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "Data Analysis": 4,
+      "DevOps": 1,
+      "Node.js": 3,
+      "Java": 4
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      40.0,
+      15.0,
+      10.0,
+      30.0,
+      20.0,
+      10.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 2,
+      "Java": 5,
+      "QA Testing": 1,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      40.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "Java": 3,
+      "SQL": 1,
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      5.0,
+      15.0,
+      5.0,
+      15.0,
+      0.0,
+      25.0,
+      10.0,
+      25.0,
+      10.0,
+      0.0,
+      40.0,
+      10.0,
+      5.0,
+      10.0,
+      10.0,
+      20.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "React": 3
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      30.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      15.0,
+      10.0,
+      10.0,
+      5.0,
+      30.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0,
+      20.0,
+      5.0,
+      10.0,
+      40.0
+     ],
+     "skills": {
+      "UI Design": 1,
+      "Java": 4
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      10.0,
+      40.0,
+      20.0,
+      10.0,
+      20.0,
+      40.0,
+      10.0,
+      5.0,
+      30.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      10.0,
+      40.0,
+      20.0,
+      20.0,
+      30.0,
+      40.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      25.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "UI Design": 5,
+      "Mobile": 3,
+      "QA Testing": 3
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      40.0,
+      15.0,
+      5.0,
+      40.0,
+      10.0,
+      25.0,
+      25.0,
+      15.0,
+      0.0,
+      25.0,
+      30.0,
+      25.0,
+      5.0,
+      0.0
+     ],
+     "skills": {
+      "SQL": 2,
+      "DevOps": 1,
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0,
+      25.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "SQL": 2,
+      "DevOps": 1,
+      "QA Testing": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      15.0,
+      15.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      40.0,
+      25.0,
+      20.0,
+      20.0,
+      10.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "React": 5,
+      "Python": 1,
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "DevOps": 3,
+      "Mobile": 2,
+      "Java": 1,
+      "QA Testing": 3
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "QA Testing",
+     "required_level": 3
+    },
+    {
+     "name": "Node.js",
+     "required_level": 3
+    },
+    {
+     "name": "Java",
+     "required_level": 3
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-02",
+  "label": "baseline mid team",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      25.0,
+      25.0,
+      10.0,
+      10.0,
+      0.0,
+      20.0,
+      30.0,
+      25.0,
+      5.0,
+      5.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      25.0,
+      15.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "DevOps": 5,
+      "React": 2
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      10.0,
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "SQL": 5,
+      "UI Design": 5,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      10.0,
+      20.0,
+      40.0,
+      40.0,
+      10.0,
+      15.0,
+      20.0,
+      5.0,
+      20.0,
+      25.0,
+      15.0,
+      40.0,
+      25.0
+     ],
+     "skills": {
+      "Java": 3,
+      "Python": 4,
+      "React": 1,
+      "Data Analysis": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 2,
+      "DevOps": 2,
+      "SQL": 3,
+      "Python": 4
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      10.0,
+      0.0,
+      25.0,
+      30.0,
+      0.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      5.0,
+      10.0,
+      5.0,
+      20.0,
+      5.0,
+      5.0,
+      15.0,
+      0.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      10.0,
+      40.0,
+      20.0,
+      40.0,
+      5.0,
+      25.0,
+      30.0,
+      10.0,
+      40.0,
+      5.0,
+      10.0,
+      30.0,
+      15.0,
+      20.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "Python": 4,
+      "DevOps": 1,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      40.0,
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      40.0,
+      20.0,
+      10.0,
+      40.0,
+      10.0,
+      30.0,
+      15.0,
+      15.0,
+      25.0,
+      30.0,
+      10.0,
+      20.0
+     ],
+     "skills": {
+      "React": 5,
+      "Node.js": 2,
+      "SQL": 2,
+      "Python": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0,
+      25.0,
+      25.0,
+      15.0,
+      30.0,
+      20.0,
+      15.0,
+      10.0,
+      20.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "Node.js": 3,
+      "UI Design": 3,
+      "React": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      40.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0,
+      20.0,
+      10.0,
+      25.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "Java": 4
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      30.0,
+      10.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      10.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 2,
+      "DevOps": 1
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      25.0,
+      15.0,
+      15.0,
+      25.0,
+      30.0,
+      15.0,
+      25.0,
+      20.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Mobile": 5,
+      "SQL": 3,
+      "Data Analysis": 4,
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      15.0,
+      20.0,
+      10.0,
+      20.0,
+      10.0,
+      15.0,
+      20.0,
+      15.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 5,
+      "QA Testing": 2,
+      "DevOps": 4,
+      "UI Design": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "DevOps",
+     "required_level": 1
+    },
+    {
+     "name": "React",
+     "required_level": 1
+    },
+    {
+     "name": "SQL",
+     "required_level": 2
+    },
+    {
+     "name": "Python",
+     "required_level": 4
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-03",
+  "label": "baseline wide skills",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0,
+      20.0,
+      30.0,
+      20.0,
+      10.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 4,
+      "Node.js": 4,
+      "Data Analysis": 3,
+      "DevOps": 1,
+      "Python": 2
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      20.0,
+      10.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "React": 4,
+      "Java": 4,
+      "Mobile": 4,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      10.0,
+      25.0,
+      15.0,
+      40.0,
+      10.0,
+      20.0,
+      10.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "UI Design": 5,
+      "QA Testing": 1,
+      "Data Analysis": 4,
+      "Java": 4,
+      "Python": 1
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      15.0,
+      25.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      10.0,
+      20.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "Node.js": 5,
+      "DevOps": 5,
+      "QA Testing": 3
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      10.0,
+      10.0,
+      10.0,
+      30.0,
+      20.0,
+      15.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 3,
+      "Node.js": 1,
+      "QA Testing": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      40.0,
+      15.0,
+      15.0,
+      25.0,
+      20.0,
+      20.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      10.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 1,
+      "SQL": 1,
+      "React": 3
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      25.0,
+      10.0,
+      20.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "React": 3,
+      "UI Design": 1,
+      "Data Analysis": 3,
+      "SQL": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      10.0,
+      40.0,
+      15.0,
+      25.0,
+      20.0,
+      15.0,
+      15.0,
+      20.0,
+      25.0,
+      15.0,
+      20.0,
+      15.0,
+      30.0,
+      40.0,
+      20.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "DevOps": 2,
+      "Mobile": 3,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      10.0,
+      40.0,
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "UI Design": 1,
+      "SQL": 5,
+      "Java": 4
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      10.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 3,
+      "UI Design": 5,
+      "Java": 4
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      30.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      10.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "SQL": 2,
+      "DevOps": 5,
+      "React": 4,
+      "Java": 3
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      25.0,
+      40.0,
+      5.0,
+      15.0,
+      0.0,
+      10.0,
+      15.0,
+      0.0,
+      15.0,
+      10.0,
+      30.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      30.0
+     ],
+     "skills": {
+      "Java": 5,
+      "React": 3,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      10.0,
+      10.0,
+      40.0,
+      25.0,
+      25.0,
+      15.0,
+      25.0,
+      40.0,
+      0.0,
+      5.0,
+      25.0,
+      10.0,
+      15.0,
+      0.0,
+      40.0,
+      0.0,
+      5.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "QA Testing": 4,
+      "React": 3
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      10.0,
+      0.0,
+      25.0,
+      25.0,
+      30.0,
+      5.0,
+      15.0,
+      30.0,
+      5.0,
+      30.0,
+      25.0,
+      10.0,
+      10.0,
+      25.0,
+      15.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "Python": 1,
+      "SQL": 3
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "React",
+     "required_level": 3
+    },
+    {
+     "name": "Java",
+     "required_level": 3
+    },
+    {
+     "name": "UI Design",
+     "required_level": 1
+    },
+    {
+     "name": "Python",
+     "required_level": 1
+    },
+    {
+     "name": "SQL",
+     "required_level": 2
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-04",
+  "label": "baseline short project",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      15.0,
+      30.0,
+      40.0,
+      30.0,
+      15.0,
+      40.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "SQL": 2,
+      "Java": 4
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      25.0,
+      20.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      10.0,
+      40.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      10.0
+     ],
+     "skills": {
+      "SQL": 2,
+      "Python": 5,
+      "Node.js": 4
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      20.0,
+      10.0,
+      10.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 3,
+      "Java": 3
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      40.0,
+      10.0,
+      10.0,
+      40.0,
+      20.0,
+      40.0,
+      10.0,
+      10.0,
+      20.0,
+      10.0
+     ],
+     "skills": {
+      "React": 1,
+      "Python": 2,
+      "Java": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      40.0,
+      15.0,
+      15.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      15.0,
+      15.0,
+      40.0,
+      30.0,
+      15.0,
+      25.0,
+      15.0,
+      20.0,
+      40.0,
+      10.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 3,
+      "Java": 4
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      10.0,
+      10.0,
+      30.0,
+      10.0,
+      20.0,
+      15.0,
+      15.0,
+      15.0,
+      25.0,
+      25.0,
+      40.0,
+      30.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "Python": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      15.0,
+      10.0,
+      20.0,
+      40.0,
+      25.0,
+      15.0,
+      40.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "React": 3,
+      "SQL": 3,
+      "Python": 3
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      15.0,
+      30.0,
+      15.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      15.0,
+      30.0,
+      15.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "Data Analysis": 4,
+      "Node.js": 4
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      15.0,
+      40.0,
+      10.0,
+      30.0,
+      15.0,
+      30.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      10.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      30.0,
+      15.0,
+      20.0,
+      15.0,
+      10.0,
+      20.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      10.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "Node.js": 2,
+      "Data Analysis": 1,
+      "Mobile": 2,
+      "Python": 3
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      5.0,
+      10.0,
+      10.0,
+      15.0,
+      10.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      40.0,
+      30.0,
+      25.0,
+      5.0
+     ],
+     "skills": {
+      "Java": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Node.js",
+     "required_level": 4
+    },
+    {
+     "name": "Java",
+     "required_level": 3
+    },
+    {
+     "name": "Python",
+     "required_level": 2
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-03",
+   "weeks": 3,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-05",
+  "label": "baseline long project",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      10.0,
+      30.0,
+      15.0,
+      20.0,
+      25.0,
+      20.0,
+      20.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 3,
+      "Node.js": 5,
+      "React": 5,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      25.0,
+      15.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      10.0,
+      30.0,
+      25.0,
+      40.0,
+      15.0,
+      15.0,
+      25.0,
+      20.0,
+      30.0,
+      15.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      25.0,
+      20.0,
+      10.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Java": 1,
+      "Mobile": 1,
+      "Python": 2,
+      "SQL": 3,
+      "React": 5
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      5.0,
+      0.0,
+      10.0,
+      10.0,
+      5.0,
+      15.0,
+      25.0,
+      25.0,
+      20.0,
+      5.0,
+      15.0,
+      40.0,
+      0.0,
+      15.0,
+      25.0,
+      15.0,
+      20.0,
+      15.0,
+      30.0,
+      15.0,
+      5.0,
+      25.0,
+      15.0,
+      5.0
+     ],
+     "skills": {
+      "Java": 3,
+      "QA Testing": 5,
+      "UI Design": 3,
+      "DevOps": 5,
+      "React": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      40.0,
+      25.0,
+      10.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      10.0,
+      30.0,
+      10.0,
+      30.0,
+      15.0,
+      25.0,
+      40.0,
+      20.0,
+      20.0,
+      10.0,
+      15.0
+     ],
+     "skills": {
+      "Python": 3,
+      "Data Analysis": 4,
+      "UI Design": 2,
+      "SQL": 5,
+      "React": 5,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      10.0,
+      40.0,
+      30.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      20.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "Java": 3,
+      "Python": 2,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      15.0,
+      10.0,
+      20.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      25.0,
+      30.0,
+      15.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "UI Design": 5,
+      "QA Testing": 1,
+      "Java": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      40.0,
+      40.0,
+      10.0,
+      30.0,
+      40.0,
+      15.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      10.0,
+      15.0,
+      30.0,
+      10.0,
+      25.0,
+      15.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "Data Analysis": 4,
+      "Python": 5
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      25.0,
+      40.0,
+      10.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0,
+      10.0,
+      10.0,
+      40.0,
+      40.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      20.0,
+      25.0,
+      10.0,
+      30.0,
+      15.0,
+      20.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 1,
+      "QA Testing": 3,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      25.0,
+      10.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      15.0,
+      25.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      25.0,
+      10.0,
+      25.0,
+      10.0,
+      25.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "React": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      5.0,
+      30.0,
+      10.0,
+      5.0,
+      15.0,
+      10.0,
+      15.0,
+      40.0,
+      10.0,
+      10.0,
+      40.0,
+      15.0,
+      15.0,
+      25.0,
+      20.0,
+      15.0,
+      0.0,
+      10.0,
+      20.0,
+      40.0,
+      0.0,
+      10.0,
+      5.0
+     ],
+     "skills": {
+      "Data Analysis": 4,
+      "React": 3,
+      "SQL": 5
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "React",
+     "required_level": 4
+    },
+    {
+     "name": "SQL",
+     "required_level": 4
+    },
+    {
+     "name": "QA Testing",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-03-07",
+   "weeks": 12,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-06",
+  "label": "baseline busy staff",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      10.0,
+      10.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "React": 3,
+      "Data Analysis": 1,
+      "Java": 2,
+      "Mobile": 4,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      20.0,
+      10.0,
+      30.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      40.0,
+      30.0,
+      20.0,
+      10.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0,
+      40.0
+     ],
+     "skills": {
+      "UI Design": 1,
+      "Python": 3,
+      "Data Analysis": 5,
+      "QA Testing": 5,
+      "SQL": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      40.0,
+      20.0,
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      10.0,
+      20.0,
+      30.0,
+      20.0,
+      25.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      15.0,
+      15.0,
+      15.0,
+      10.0,
+      10.0,
+      30.0,
+      15.0,
+      25.0,
+      15.0,
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "UI Design": 1,
+      "SQL": 2,
+      "Data Analysis": 1
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      20.0,
+      40.0,
+      10.0,
+      30.0,
+      25.0,
+      30.0,
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 5,
+      "Node.js": 4,
+      "Data Analysis": 4,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      5.0,
+      10.0,
+      10.0,
+      5.0,
+      5.0,
+      0.0,
+      30.0,
+      5.0,
+      5.0,
+      40.0,
+      10.0,
+      20.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      30.0,
+      10.0,
+      20.0,
+      40.0,
+      30.0,
+      10.0,
+      10.0,
+      10.0,
+      20.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "Java": 1,
+      "UI Design": 2,
+      "Python": 4
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      30.0,
+      15.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "SQL": 4,
+      "Java": 4,
+      "Mobile": 4
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      25.0,
+      20.0,
+      20.0,
+      25.0,
+      20.0,
+      10.0,
+      30.0,
+      15.0,
+      25.0,
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      10.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "React": 1,
+      "Java": 3
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      10.0,
+      20.0,
+      10.0,
+      20.0,
+      15.0,
+      15.0,
+      10.0,
+      25.0,
+      20.0,
+      40.0,
+      30.0,
+      15.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "UI Design": 5,
+      "SQL": 2,
+      "Mobile": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      25.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 3,
+      "Java": 3
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      20.0,
+      20.0,
+      10.0,
+      15.0,
+      15.0,
+      20.0,
+      30.0,
+      10.0,
+      10.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "Mobile": 1,
+      "SQL": 1,
+      "Java": 2
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      15.0,
+      20.0,
+      10.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 5,
+      "DevOps": 1,
+      "Mobile": 2,
+      "UI Design": 1,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0
+     ],
+     "skills": {
+      "Node.js": 2,
+      "SQL": 5,
+      "DevOps": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Java",
+     "required_level": 3
+    },
+    {
+     "name": "SQL",
+     "required_level": 4
+    },
+    {
+     "name": "DevOps",
+     "required_level": 2
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-07",
+  "label": "tight budget (optimum +10%)",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "UI Design": 3,
+      "React": 5
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      25.0
+     ],
+     "skills": {
+      "React": 4,
+      "UI Design": 4,
+      "Mobile": 1
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "UI Design": 1,
+      "SQL": 1,
+      "Node.js": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      10.0,
+      5.0,
+      15.0,
+      40.0,
+      5.0,
+      20.0,
+      20.0,
+      10.0,
+      5.0,
+      5.0,
+      5.0,
+      30.0,
+      20.0,
+      5.0,
+      20.0,
+      25.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 4,
+      "Data Analysis": 2,
+      "Python": 3,
+      "Node.js": 4
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 4,
+      "React": 5,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      20.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "SQL": 3,
+      "UI Design": 2,
+      "React": 4
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "React": 5,
+      "Mobile": 4,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "Python": 1,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "DevOps": 5,
+      "SQL": 3,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 5,
+      "Mobile": 5,
+      "UI Design": 4
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "React",
+     "required_level": 4
+    },
+    {
+     "name": "UI Design",
+     "required_level": 3
+    },
+    {
+     "name": "Node.js",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": 924001.0,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 20.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-08",
+  "label": "very tight budget (optimum +2%)",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      5.0,
+      15.0,
+      20.0,
+      15.0,
+      15.0,
+      5.0,
+      25.0,
+      10.0,
+      5.0,
+      20.0,
+      0.0,
+      5.0,
+      25.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 2,
+      "Data Analysis": 1,
+      "Python": 2
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      10.0,
+      10.0,
+      25.0,
+      5.0,
+      10.0,
+      30.0,
+      20.0,
+      25.0,
+      40.0,
+      15.0,
+      0.0,
+      25.0,
+      5.0,
+      25.0,
+      30.0,
+      15.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "UI Design": 5,
+      "Java": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "UI Design": 5,
+      "QA Testing": 4,
+      "Java": 1,
+      "Node.js": 2
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0,
+      20.0,
+      40.0,
+      25.0,
+      20.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      25.0
+     ],
+     "skills": {
+      "QA Testing": 3,
+      "React": 5,
+      "UI Design": 5,
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "SQL": 3,
+      "DevOps": 4,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      25.0,
+      20.0,
+      20.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      25.0,
+      20.0,
+      25.0
+     ],
+     "skills": {
+      "SQL": 2,
+      "Java": 3,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      25.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      20.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "Node.js": 5,
+      "Mobile": 5,
+      "Python": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "Data Analysis": 3,
+      "QA Testing": 1,
+      "Java": 4
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "React": 5,
+      "Node.js": 3,
+      "Python": 2
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      5.0,
+      5.0,
+      20.0,
+      10.0,
+      40.0,
+      15.0,
+      10.0,
+      25.0,
+      40.0,
+      10.0,
+      20.0,
+      30.0,
+      15.0,
+      5.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "Python": 3,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      20.0,
+      20.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      20.0,
+      20.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "Java": 1,
+      "Node.js": 3
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Java",
+     "required_level": 1
+    },
+    {
+     "name": "Node.js",
+     "required_level": 2
+    },
+    {
+     "name": "Python",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": 318240.0,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 20.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-09",
+  "label": "generous budget (optimum x3)",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      40.0,
+      25.0,
+      20.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "SQL": 3,
+      "Java": 1,
+      "Data Analysis": 1
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      10.0,
+      30.0,
+      5.0,
+      5.0,
+      10.0,
+      30.0,
+      25.0,
+      5.0,
+      30.0,
+      30.0,
+      0.0,
+      20.0,
+      0.0,
+      5.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "SQL": 2,
+      "DevOps": 5,
+      "UI Design": 3
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      25.0,
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "React": 2,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 3,
+      "React": 5,
+      "Mobile": 5,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      20.0,
+      25.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 1,
+      "Mobile": 1,
+      "Node.js": 3,
+      "QA Testing": 4,
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      5.0,
+      5.0,
+      10.0,
+      20.0,
+      10.0,
+      10.0,
+      30.0,
+      10.0,
+      20.0,
+      5.0,
+      25.0,
+      15.0,
+      40.0,
+      5.0,
+      10.0,
+      0.0,
+      25.0
+     ],
+     "skills": {
+      "SQL": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 3,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "DevOps": 1,
+      "Data Analysis": 4,
+      "SQL": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "UI Design": 5,
+      "Node.js": 1,
+      "Mobile": 4,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      10.0,
+      30.0,
+      0.0,
+      25.0,
+      25.0,
+      30.0,
+      5.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      15.0,
+      40.0,
+      10.0,
+      15.0,
+      10.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "SQL": 5,
+      "Mobile": 2
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Java": 2,
+      "React": 4,
+      "DevOps": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "QA Testing",
+     "required_level": 4
+    },
+    {
+     "name": "SQL",
+     "required_level": 2
+    },
+    {
+     "name": "DevOps",
+     "required_level": 2
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": 1152000.0,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 20.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-10",
+  "label": "budget + hours cap (optimum +10%)",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      35.0,
+      15.0,
+      25.0,
+      40.0,
+      15.0,
+      35.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      25.0,
+      15.0,
+      35.0,
+      25.0,
+      25.0,
+      25.0,
+      15.0,
+      40.0,
+      25.0
+     ],
+     "skills": {
+      "Mobile": 3,
+      "SQL": 5,
+      "UI Design": 1,
+      "Data Analysis": 5,
+      "DevOps": 1
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      40.0,
+      35.0,
+      20.0,
+      25.0,
+      25.0,
+      40.0,
+      15.0,
+      40.0,
+      25.0,
+      25.0,
+      15.0,
+      15.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "Python": 1,
+      "Mobile": 1,
+      "QA Testing": 2,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      15.0,
+      40.0,
+      30.0,
+      35.0,
+      15.0,
+      25.0,
+      40.0,
+      25.0,
+      20.0,
+      25.0,
+      15.0,
+      35.0,
+      25.0,
+      35.0,
+      20.0,
+      35.0,
+      25.0,
+      35.0,
+      40.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "SQL": 4,
+      "Python": 2,
+      "Data Analysis": 1
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      0.0,
+      5.0,
+      40.0,
+      30.0,
+      5.0,
+      30.0,
+      5.0,
+      15.0,
+      5.0,
+      25.0,
+      25.0,
+      0.0,
+      25.0,
+      5.0,
+      5.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "Java": 4,
+      "Data Analysis": 5,
+      "React": 4
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      35.0,
+      15.0,
+      25.0,
+      35.0,
+      20.0,
+      15.0,
+      35.0,
+      20.0,
+      25.0,
+      40.0,
+      20.0,
+      20.0,
+      20.0,
+      25.0,
+      35.0,
+      25.0,
+      30.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      25.0,
+      35.0,
+      15.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      35.0,
+      35.0,
+      35.0,
+      40.0,
+      35.0
+     ],
+     "skills": {
+      "Python": 5,
+      "Java": 5,
+      "Data Analysis": 2,
+      "React": 4
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      25.0,
+      25.0,
+      30.0,
+      20.0,
+      35.0,
+      25.0,
+      25.0,
+      35.0,
+      25.0,
+      40.0,
+      25.0,
+      15.0,
+      40.0,
+      40.0,
+      25.0,
+      15.0,
+      25.0,
+      15.0,
+      25.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "Java": 2,
+      "Python": 4,
+      "DevOps": 1
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      15.0,
+      30.0,
+      35.0,
+      25.0,
+      35.0,
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      20.0,
+      35.0,
+      35.0,
+      20.0,
+      40.0,
+      35.0,
+      30.0,
+      25.0,
+      25.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "Data Analysis": 4,
+      "Java": 4,
+      "QA Testing": 3,
+      "UI Design": 2,
+      "React": 4
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      40.0,
+      35.0,
+      20.0,
+      25.0,
+      35.0,
+      20.0,
+      40.0,
+      15.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      25.0,
+      20.0,
+      35.0,
+      25.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Java": 1,
+      "Python": 1,
+      "SQL": 1
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      5.0,
+      30.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      0.0,
+      30.0,
+      0.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      20.0,
+      25.0,
+      5.0,
+      10.0,
+      10.0
+     ],
+     "skills": {
+      "Python": 4,
+      "SQL": 5,
+      "Node.js": 5,
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      30.0,
+      35.0,
+      20.0,
+      25.0,
+      20.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      15.0,
+      30.0,
+      20.0,
+      35.0,
+      30.0,
+      20.0,
+      35.0,
+      25.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 4,
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      20.0,
+      5.0,
+      20.0,
+      30.0,
+      10.0,
+      20.0,
+      20.0,
+      40.0,
+      10.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      10.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 4,
+      "Data Analysis": 2,
+      "Java": 1,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      35.0,
+      35.0,
+      20.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "Python": 5
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      15.0,
+      10.0,
+      40.0,
+      15.0,
+      15.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      10.0,
+      5.0,
+      40.0,
+      25.0,
+      20.0,
+      25.0,
+      30.0,
+      5.0,
+      5.0
+     ],
+     "skills": {
+      "Node.js": 1,
+      "Data Analysis": 4,
+      "Mobile": 5,
+      "DevOps": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "DevOps",
+     "required_level": 1
+    },
+    {
+     "name": "UI Design",
+     "required_level": 1
+    },
+    {
+     "name": "Data Analysis",
+     "required_level": 1
+    },
+    {
+     "name": "React",
+     "required_level": 3
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": 448801.0,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 15.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-02-07",
+   "weeks": 8,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-11",
+  "label": "must include one person",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      40.0,
+      15.0,
+      40.0,
+      15.0,
+      25.0,
+      30.0,
+      15.0,
+      15.0,
+      40.0,
+      20.0,
+      10.0,
+      30.0,
+      40.0,
+      20.0,
+      25.0,
+      15.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "Java": 4,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      10.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      15.0,
+      15.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "React": 4,
+      "DevOps": 2,
+      "Java": 2
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "Python": 3,
+      "UI Design": 5
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      10.0,
+      25.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      40.0,
+      25.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "Java": 2,
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      10.0,
+      40.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      40.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      10.0,
+      40.0,
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0,
+      25.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "React": 5,
+      "Mobile": 3,
+      "Data Analysis": 5,
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      15.0,
+      15.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      10.0,
+      15.0,
+      10.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 1,
+      "SQL": 4,
+      "UI Design": 4,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      10.0,
+      10.0,
+      15.0,
+      10.0,
+      10.0,
+      40.0,
+      40.0,
+      10.0,
+      10.0,
+      25.0,
+      40.0,
+      10.0,
+      20.0,
+      15.0,
+      40.0,
+      15.0,
+      10.0
+     ],
+     "skills": {
+      "QA Testing": 2,
+      "UI Design": 2,
+      "DevOps": 4,
+      "Node.js": 4,
+      "Data Analysis": 4
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      10.0,
+      20.0,
+      25.0,
+      15.0,
+      25.0,
+      25.0,
+      20.0,
+      10.0,
+      15.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      15.0,
+      25.0
+     ],
+     "skills": {
+      "React": 5,
+      "SQL": 3,
+      "Python": 3,
+      "Mobile": 3,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      15.0
+     ],
+     "skills": {
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      30.0,
+      40.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      15.0,
+      20.0
+     ],
+     "skills": {
+      "React": 3,
+      "DevOps": 4,
+      "Data Analysis": 4,
+      "QA Testing": 1
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      40.0,
+      30.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0,
+      20.0,
+      10.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Python": 5,
+      "UI Design": 1,
+      "React": 4,
+      "SQL": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Data Analysis",
+     "required_level": 4
+    },
+    {
+     "name": "QA Testing",
+     "required_level": 1
+    },
+    {
+     "name": "Node.js",
+     "required_level": 3
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [
+    8
+   ],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-12",
+  "label": "must include two people",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      20.0,
+      10.0,
+      40.0,
+      40.0,
+      15.0,
+      30.0,
+      40.0,
+      10.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "QA Testing": 3,
+      "Java": 3,
+      "SQL": 5
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      30.0,
+      10.0,
+      15.0,
+      30.0,
+      15.0,
+      40.0,
+      40.0,
+      25.0,
+      20.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      20.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 3,
+      "Mobile": 4
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      25.0,
+      15.0,
+      30.0,
+      20.0,
+      25.0,
+      25.0,
+      5.0,
+      10.0,
+      15.0,
+      10.0,
+      25.0,
+      5.0,
+      25.0,
+      25.0,
+      10.0,
+      25.0,
+      15.0
+     ],
+     "skills": {
+      "Python": 4,
+      "QA Testing": 5,
+      "Java": 4,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      5.0,
+      5.0,
+      10.0,
+      10.0,
+      25.0,
+      20.0,
+      10.0,
+      10.0,
+      5.0,
+      40.0,
+      30.0,
+      0.0,
+      25.0,
+      30.0,
+      10.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 3,
+      "Data Analysis": 4,
+      "DevOps": 2,
+      "React": 3,
+      "Java": 4
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      25.0,
+      15.0,
+      30.0,
+      5.0,
+      40.0,
+      5.0,
+      20.0,
+      5.0,
+      5.0,
+      15.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "SQL": 5,
+      "Node.js": 2,
+      "Java": 3,
+      "QA Testing": 1,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      15.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      10.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 1,
+      "Java": 1,
+      "QA Testing": 5,
+      "Python": 3,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 5,
+      "DevOps": 3,
+      "Mobile": 4,
+      "Data Analysis": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      40.0,
+      20.0,
+      20.0,
+      15.0,
+      10.0,
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      25.0
+     ],
+     "skills": {
+      "Python": 2,
+      "Java": 5,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      40.0,
+      25.0,
+      20.0,
+      20.0,
+      10.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      0.0,
+      15.0,
+      25.0
+     ],
+     "skills": {
+      "React": 4,
+      "Node.js": 2,
+      "Java": 3
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      20.0,
+      10.0,
+      40.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 1,
+      "React": 1,
+      "UI Design": 2
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      10.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      10.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "React": 4,
+      "Mobile": 3,
+      "Node.js": 4,
+      "UI Design": 3,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      25.0,
+      40.0,
+      10.0,
+      25.0,
+      5.0,
+      10.0,
+      0.0,
+      10.0,
+      15.0,
+      10.0,
+      15.0,
+      25.0,
+      25.0,
+      15.0,
+      15.0,
+      10.0,
+      10.0
+     ],
+     "skills": {
+      "SQL": 3
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      15.0,
+      20.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "QA Testing": 4
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      10.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "SQL": 4,
+      "UI Design": 4,
+      "Node.js": 1,
+      "DevOps": 3
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Mobile",
+     "required_level": 4
+    },
+    {
+     "name": "DevOps",
+     "required_level": 3
+    },
+    {
+     "name": "Java",
+     "required_level": 3
+    }
+   ],
+   "headcount": 4,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [
+    2,
+    1
+   ],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-13",
+  "label": "avoid one person",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      25.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0,
+      10.0,
+      40.0,
+      25.0,
+      10.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "SQL": 1,
+      "Java": 2
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      10.0,
+      30.0,
+      15.0,
+      5.0,
+      20.0,
+      15.0,
+      20.0,
+      15.0,
+      15.0,
+      10.0,
+      20.0,
+      15.0,
+      25.0,
+      15.0,
+      5.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 2,
+      "SQL": 2,
+      "Data Analysis": 2,
+      "Java": 2,
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      20.0,
+      15.0,
+      15.0,
+      20.0,
+      40.0,
+      25.0,
+      10.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "Java": 5
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      15.0,
+      20.0,
+      25.0,
+      10.0,
+      20.0,
+      15.0,
+      20.0,
+      40.0,
+      15.0,
+      15.0,
+      25.0,
+      10.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "Python": 4,
+      "DevOps": 3,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      5.0,
+      30.0,
+      5.0,
+      20.0,
+      25.0,
+      0.0,
+      40.0,
+      5.0,
+      40.0,
+      30.0,
+      25.0,
+      15.0,
+      5.0
+     ],
+     "skills": {
+      "Java": 4,
+      "Node.js": 2,
+      "Data Analysis": 5,
+      "SQL": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      10.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Java": 2,
+      "DevOps": 3,
+      "SQL": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      10.0,
+      10.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      10.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      10.0,
+      15.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "React": 3,
+      "QA Testing": 1,
+      "SQL": 3
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      25.0,
+      15.0,
+      20.0,
+      40.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 5,
+      "React": 1,
+      "SQL": 5,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      20.0,
+      30.0,
+      15.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0,
+      25.0,
+      15.0,
+      30.0,
+      15.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "Java": 2,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      25.0,
+      10.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      25.0,
+      10.0,
+      15.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "Java": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0,
+      40.0,
+      20.0,
+      20.0,
+      15.0,
+      25.0,
+      25.0,
+      15.0,
+      15.0
+     ],
+     "skills": {
+      "QA Testing": 3,
+      "Node.js": 2,
+      "React": 1,
+      "SQL": 1
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "DevOps",
+     "required_level": 2
+    },
+    {
+     "name": "SQL",
+     "required_level": 1
+    },
+    {
+     "name": "Java",
+     "required_level": 2
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [
+    4
+   ],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-14",
+  "label": "avoid three people",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      40.0,
+      15.0,
+      10.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      25.0,
+      15.0,
+      20.0,
+      10.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 3,
+      "Node.js": 2
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      40.0,
+      25.0,
+      40.0,
+      10.0,
+      40.0,
+      20.0,
+      25.0,
+      10.0,
+      10.0,
+      10.0
+     ],
+     "skills": {
+      "Java": 2,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      30.0,
+      20.0,
+      15.0,
+      40.0,
+      30.0,
+      10.0,
+      15.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      5.0,
+      0.0,
+      10.0,
+      25.0
+     ],
+     "skills": {
+      "Mobile": 1,
+      "Java": 3,
+      "UI Design": 3,
+      "DevOps": 3
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      15.0,
+      20.0,
+      20.0,
+      40.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 2,
+      "Java": 4,
+      "Mobile": 4,
+      "Python": 2
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      10.0,
+      40.0,
+      20.0,
+      25.0,
+      15.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      20.0,
+      20.0
+     ],
+     "skills": {
+      "UI Design": 1,
+      "Java": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Java": 4,
+      "DevOps": 4,
+      "Data Analysis": 1,
+      "React": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      10.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 1,
+      "Data Analysis": 5,
+      "Python": 4
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      10.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 2
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "React": 2,
+      "QA Testing": 1,
+      "SQL": 3,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "QA Testing": 2,
+      "Data Analysis": 5,
+      "Mobile": 2,
+      "Python": 1
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      20.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      20.0,
+      15.0,
+      30.0,
+      15.0,
+      20.0,
+      15.0,
+      40.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      25.0,
+      5.0,
+      5.0,
+      30.0,
+      20.0,
+      5.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0,
+      30.0,
+      5.0,
+      5.0,
+      0.0,
+      5.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 4,
+      "DevOps": 3,
+      "React": 3
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      15.0,
+      25.0,
+      25.0,
+      20.0,
+      30.0,
+      10.0,
+      20.0,
+      40.0,
+      30.0,
+      15.0,
+      40.0,
+      15.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "Data Analysis": 2,
+      "React": 3,
+      "Mobile": 2,
+      "Python": 2
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      25.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0
+     ],
+     "skills": {
+      "Python": 2,
+      "QA Testing": 4,
+      "UI Design": 3,
+      "DevOps": 5,
+      "Data Analysis": 4
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Data Analysis",
+     "required_level": 4
+    },
+    {
+     "name": "Mobile",
+     "required_level": 2
+    },
+    {
+     "name": "Python",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [
+    3,
+    10,
+    2
+   ],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-15",
+  "label": "high minimum level",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      10.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      10.0,
+      25.0
+     ],
+     "skills": {
+      "SQL": 3,
+      "Node.js": 5,
+      "Data Analysis": 3
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      15.0,
+      10.0,
+      10.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      25.0,
+      20.0,
+      15.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "Mobile": 3,
+      "Python": 4
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      10.0,
+      40.0,
+      30.0,
+      5.0,
+      0.0,
+      10.0,
+      15.0,
+      40.0,
+      15.0,
+      15.0,
+      10.0,
+      10.0,
+      20.0,
+      20.0,
+      30.0,
+      5.0,
+      0.0
+     ],
+     "skills": {
+      "React": 1,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      15.0,
+      20.0,
+      30.0,
+      5.0,
+      40.0,
+      5.0,
+      40.0,
+      15.0,
+      5.0,
+      15.0,
+      5.0,
+      40.0,
+      25.0,
+      15.0,
+      30.0,
+      10.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 4,
+      "Mobile": 4
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      25.0,
+      20.0,
+      15.0,
+      10.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "DevOps": 5,
+      "Java": 2,
+      "SQL": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      20.0,
+      10.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "Python": 1,
+      "React": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      25.0,
+      15.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0,
+      40.0,
+      10.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 3,
+      "UI Design": 4,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      15.0,
+      10.0,
+      40.0,
+      30.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      10.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "SQL": 4,
+      "Mobile": 4
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 4,
+      "UI Design": 5,
+      "Node.js": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      15.0,
+      20.0,
+      25.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      15.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 4,
+      "Python": 1,
+      "QA Testing": 2,
+      "React": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      10.0,
+      5.0,
+      15.0,
+      10.0,
+      5.0,
+      20.0,
+      40.0,
+      5.0,
+      0.0,
+      10.0,
+      10.0,
+      30.0,
+      10.0,
+      5.0,
+      0.0,
+      15.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "Data Analysis": 4,
+      "Mobile": 5,
+      "Java": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      20.0,
+      10.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 4,
+      "SQL": 4,
+      "React": 3
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      40.0,
+      25.0,
+      15.0,
+      30.0,
+      10.0,
+      40.0,
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      20.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "React": 5,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      40.0,
+      10.0,
+      20.0,
+      40.0,
+      20.0,
+      10.0,
+      30.0,
+      40.0,
+      25.0,
+      15.0,
+      15.0,
+      10.0,
+      25.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "SQL": 3,
+      "React": 4
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "SQL",
+     "required_level": 3
+    },
+    {
+     "name": "Mobile",
+     "required_level": 2
+    },
+    {
+     "name": "React",
+     "required_level": 2
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 3,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-16",
+  "label": "very high minimum level",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      20.0,
+      25.0,
+      15.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      15.0,
+      10.0,
+      15.0,
+      40.0,
+      15.0,
+      20.0
+     ],
+     "skills": {
+      "React": 4,
+      "Node.js": 4,
+      "Python": 2
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "React": 3,
+      "Python": 1,
+      "DevOps": 4,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      40.0,
+      25.0,
+      15.0,
+      30.0,
+      15.0,
+      10.0,
+      10.0,
+      15.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "skills": {
+      "UI Design": 4,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      10.0,
+      25.0,
+      30.0,
+      30.0,
+      15.0,
+      40.0,
+      10.0,
+      20.0,
+      20.0,
+      15.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "DevOps": 4,
+      "Mobile": 4,
+      "React": 2,
+      "SQL": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      30.0,
+      15.0,
+      10.0,
+      15.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      25.0,
+      15.0,
+      15.0,
+      10.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "React": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      15.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      10.0,
+      15.0,
+      40.0,
+      15.0,
+      25.0,
+      20.0,
+      25.0,
+      15.0,
+      30.0,
+      15.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 1,
+      "React": 3,
+      "Node.js": 1,
+      "SQL": 5,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0,
+      10.0,
+      40.0,
+      15.0,
+      40.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      10.0,
+      15.0,
+      30.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "QA Testing": 4,
+      "Java": 4
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      20.0,
+      30.0,
+      30.0,
+      0.0,
+      10.0,
+      15.0,
+      10.0,
+      20.0,
+      20.0,
+      10.0,
+      20.0,
+      5.0,
+      15.0,
+      20.0,
+      25.0,
+      15.0
+     ],
+     "skills": {
+      "Mobile": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      20.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      20.0,
+      15.0,
+      20.0,
+      30.0,
+      30.0,
+      25.0,
+      15.0,
+      30.0,
+      15.0,
+      20.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 3,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      15.0,
+      10.0,
+      30.0,
+      30.0,
+      25.0,
+      40.0,
+      20.0,
+      0.0,
+      5.0,
+      30.0,
+      25.0,
+      30.0,
+      15.0,
+      20.0,
+      10.0,
+      15.0
+     ],
+     "skills": {
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      5.0,
+      25.0,
+      40.0,
+      15.0,
+      30.0,
+      5.0,
+      40.0,
+      10.0,
+      25.0,
+      40.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      25.0,
+      5.0,
+      15.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "SQL": 4,
+      "Node.js": 3,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      25.0,
+      0.0,
+      15.0,
+      40.0,
+      25.0,
+      5.0,
+      15.0,
+      0.0,
+      5.0,
+      40.0,
+      15.0,
+      25.0,
+      10.0,
+      5.0,
+      10.0,
+      15.0,
+      15.0
+     ],
+     "skills": {
+      "Java": 3,
+      "Mobile": 5,
+      "Python": 5
+     }
+    },
+    {
+     "id": 13,
+     "name": "Emp 13",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      25.0,
+      20.0,
+      20.0,
+      25.0,
+      15.0,
+      10.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Java": 2,
+      "Data Analysis": 4,
+      "UI Design": 4
+     }
+    },
+    {
+     "id": 14,
+     "name": "Emp 14",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      25.0,
+      15.0,
+      30.0,
+      15.0,
+      25.0,
+      20.0,
+      25.0,
+      40.0,
+      15.0,
+      10.0,
+      20.0,
+      30.0,
+      25.0,
+      15.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "Python": 3
+     }
+    },
+    {
+     "id": 15,
+     "name": "Emp 15",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      25.0,
+      25.0,
+      10.0,
+      0.0,
+      30.0,
+      30.0,
+      20.0,
+      0.0,
+      30.0,
+      5.0,
+      40.0,
+      20.0,
+      20.0,
+      5.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "SQL": 4
+     }
+    },
+    {
+     "id": 16,
+     "name": "Emp 16",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      10.0,
+      30.0,
+      25.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      30.0,
+      15.0,
+      10.0,
+      25.0,
+      20.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "UI Design": 5,
+      "Java": 5,
+      "Python": 4,
+      "SQL": 5,
+      "QA Testing": 4,
+      "Data Analysis": 5
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "SQL",
+     "required_level": 1
+    },
+    {
+     "name": "QA Testing",
+     "required_level": 2
+    },
+    {
+     "name": "Data Analysis",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 4,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-17",
+  "label": "INFEASIBLE missing skill",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      20.0,
+      5.0,
+      10.0,
+      0.0,
+      20.0,
+      20.0,
+      30.0,
+      15.0,
+      25.0,
+      5.0
+     ],
+     "skills": {
+      "Mobile": 4
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      15.0,
+      15.0
+     ],
+     "skills": {
+      "React": 5,
+      "Java": 3,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      5.0,
+      10.0,
+      15.0,
+      25.0,
+      10.0,
+      20.0,
+      30.0,
+      10.0,
+      5.0,
+      40.0,
+      5.0,
+      40.0,
+      5.0,
+      15.0,
+      25.0,
+      5.0,
+      10.0
+     ],
+     "skills": {
+      "React": 1,
+      "UI Design": 2,
+      "Data Analysis": 4
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      15.0,
+      20.0,
+      10.0,
+      30.0,
+      20.0,
+      10.0,
+      15.0,
+      15.0,
+      30.0,
+      40.0,
+      5.0,
+      10.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      15.0
+     ],
+     "skills": {
+      "Java": 5,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      20.0,
+      20.0,
+      30.0,
+      20.0,
+      10.0,
+      20.0,
+      30.0,
+      10.0,
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      10.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "DevOps": 4,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      10.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      20.0,
+      40.0,
+      10.0,
+      20.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 1,
+      "SQL": 1
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      10.0,
+      20.0,
+      20.0,
+      10.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "React": 1,
+      "Mobile": 2,
+      "DevOps": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      15.0,
+      15.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      10.0,
+      30.0,
+      25.0,
+      20.0,
+      40.0,
+      10.0,
+      40.0,
+      10.0,
+      25.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "Node.js": 4,
+      "DevOps": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      30.0,
+      40.0,
+      10.0,
+      10.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      15.0,
+      20.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "QA Testing": 1,
+      "React": 1
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      15.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      25.0,
+      20.0,
+      15.0,
+      30.0,
+      10.0,
+      20.0,
+      20.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      15.0,
+      30.0,
+      30.0,
+      10.0,
+      0.0,
+      25.0,
+      20.0,
+      25.0,
+      30.0,
+      15.0,
+      40.0,
+      30.0,
+      0.0,
+      10.0,
+      30.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "QA Testing": 4,
+      "SQL": 1,
+      "React": 2
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      40.0,
+      15.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      10.0,
+      30.0,
+      20.0,
+      30.0,
+      10.0,
+      25.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 3,
+      "Mobile": 2,
+      "UI Design": 5,
+      "DevOps": 5
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Python",
+     "required_level": 1
+    },
+    {
+     "name": "DevOps",
+     "required_level": 4
+    },
+    {
+     "name": "React",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": null,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-18",
+  "label": "INFEASIBLE nobody free early",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      10.0,
+      25.0,
+      25.0,
+      40.0,
+      5.0,
+      25.0,
+      15.0,
+      5.0,
+      40.0,
+      5.0,
+      0.0,
+      40.0,
+      40.0,
+      5.0,
+      10.0,
+      30.0
+     ],
+     "skills": {
+      "QA Testing": 3,
+      "Node.js": 3,
+      "Mobile": 3,
+      "SQL": 3
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0
+     ],
+     "skills": {
+      "Mobile": 2,
+      "Data Analysis": 5,
+      "DevOps": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 1,
+      "DevOps": 4,
+      "UI Design": 3,
+      "QA Testing": 3
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      10.0,
+      25.0,
+      30.0,
+      40.0,
+      20.0,
+      5.0,
+      5.0,
+      15.0,
+      20.0,
+      5.0,
+      15.0,
+      15.0,
+      5.0,
+      25.0,
+      15.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 4,
+      "DevOps": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "QA Testing": 1,
+      "SQL": 3,
+      "React": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      25.0,
+      40.0,
+      25.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0
+     ],
+     "skills": {
+      "Java": 5,
+      "UI Design": 3,
+      "Mobile": 5
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      25.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Node.js": 1,
+      "QA Testing": 3,
+      "UI Design": 1,
+      "Mobile": 3
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      10.0,
+      15.0,
+      0.0,
+      15.0,
+      40.0,
+      25.0,
+      30.0,
+      15.0,
+      0.0,
+      15.0,
+      0.0,
+      40.0,
+      25.0,
+      0.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "Data Analysis": 4,
+      "Node.js": 1,
+      "UI Design": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      10.0,
+      20.0,
+      40.0,
+      10.0,
+      30.0,
+      40.0,
+      5.0,
+      40.0,
+      20.0,
+      5.0,
+      10.0,
+      15.0,
+      10.0,
+      10.0,
+      30.0,
+      10.0
+     ],
+     "skills": {
+      "Python": 4,
+      "Java": 1,
+      "React": 2,
+      "Mobile": 1,
+      "DevOps": 5
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      20.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "SQL": 3,
+      "Data Analysis": 5
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      25.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "skills": {
+      "Mobile": 3,
+      "Python": 1
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      25.0,
+      25.0,
+      25.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "DevOps": 4,
+      "Python": 2
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "Mobile",
+     "required_level": 2
+    },
+    {
+     "name": "SQL",
+     "required_level": 2
+    },
+    {
+     "name": "DevOps",
+     "required_level": 4
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 20.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-19",
+  "label": "INFEASIBLE budget too low",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      25.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      25.0,
+      40.0,
+      20.0,
+      25.0,
+      25.0,
+      20.0,
+      30.0,
+      20.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "Python": 1,
+      "Data Analysis": 1,
+      "UI Design": 4,
+      "React": 3
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      25.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "QA Testing": 5,
+      "UI Design": 2
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      30.0,
+      40.0,
+      20.0,
+      30.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0
+     ],
+     "skills": {
+      "Python": 3,
+      "QA Testing": 1,
+      "Node.js": 5,
+      "DevOps": 3,
+      "React": 4
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      25.0,
+      40.0,
+      25.0,
+      25.0,
+      30.0,
+      25.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Python": 5
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      20.0,
+      25.0,
+      30.0,
+      20.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "Java": 3,
+      "SQL": 5,
+      "Python": 5,
+      "Mobile": 3,
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 800.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      25.0,
+      40.0,
+      20.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      30.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 3,
+      "Python": 4,
+      "React": 4,
+      "Node.js": 4,
+      "UI Design": 2
+     }
+    },
+    {
+     "id": 7,
+     "name": "Emp 7",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0
+     ],
+     "skills": {
+      "Java": 2,
+      "Data Analysis": 4,
+      "Node.js": 4
+     }
+    },
+    {
+     "id": 8,
+     "name": "Emp 8",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      20.0,
+      40.0,
+      30.0,
+      20.0,
+      30.0,
+      30.0,
+      20.0,
+      25.0,
+      25.0,
+      25.0,
+      30.0
+     ],
+     "skills": {
+      "DevOps": 5,
+      "Java": 4,
+      "Node.js": 1
+     }
+    },
+    {
+     "id": 9,
+     "name": "Emp 9",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      30.0,
+      20.0,
+      30.0,
+      40.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      25.0,
+      30.0,
+      40.0,
+      30.0
+     ],
+     "skills": {
+      "SQL": 5,
+      "Python": 1,
+      "Mobile": 4,
+      "Node.js": 3
+     }
+    },
+    {
+     "id": 10,
+     "name": "Emp 10",
+     "role": null,
+     "hourly_rate": 3000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      40.0,
+      20.0,
+      20.0,
+      25.0,
+      40.0,
+      20.0,
+      20.0,
+      25.0,
+      40.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      40.0,
+      20.0,
+      25.0,
+      20.0
+     ],
+     "skills": {
+      "DevOps": 2
+     }
+    },
+    {
+     "id": 11,
+     "name": "Emp 11",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      20.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      20.0,
+      40.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      30.0,
+      40.0,
+      30.0,
+      25.0
+     ],
+     "skills": {
+      "Data Analysis": 2,
+      "Mobile": 5,
+      "QA Testing": 3,
+      "React": 4
+     }
+    },
+    {
+     "id": 12,
+     "name": "Emp 12",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      40.0,
+      30.0,
+      30.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      25.0,
+      40.0,
+      30.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Mobile": 4,
+      "SQL": 4,
+      "UI Design": 1
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "DevOps",
+     "required_level": 2
+    },
+    {
+     "name": "React",
+     "required_level": 3
+    },
+    {
+     "name": "UI Design",
+     "required_level": 1
+    }
+   ],
+   "headcount": 3,
+   "exact_headcount": true,
+   "budget_cap": 5000.0,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 20.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ },
+ {
+  "case_id": "case-20",
+  "label": "INFEASIBLE headcount > people",
+  "request": {
+   "employees": [
+    {
+     "id": 1,
+     "name": "Emp 1",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      5.0,
+      0.0,
+      15.0,
+      5.0,
+      10.0,
+      0.0,
+      5.0,
+      10.0,
+      40.0,
+      30.0,
+      5.0,
+      10.0,
+      5.0,
+      5.0,
+      5.0,
+      10.0,
+      0.0,
+      25.0
+     ],
+     "skills": {
+      "SQL": 1,
+      "Java": 3
+     }
+    },
+    {
+     "id": 2,
+     "name": "Emp 2",
+     "role": null,
+     "hourly_rate": 2000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      10.0,
+      40.0,
+      5.0,
+      0.0,
+      20.0,
+      0.0,
+      10.0,
+      0.0,
+      10.0,
+      15.0,
+      20.0,
+      0.0,
+      10.0,
+      20.0,
+      10.0,
+      0.0,
+      0.0,
+      5.0
+     ],
+     "skills": {
+      "DevOps": 2,
+      "Data Analysis": 5,
+      "QA Testing": 5
+     }
+    },
+    {
+     "id": 3,
+     "name": "Emp 3",
+     "role": null,
+     "hourly_rate": 1000.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      5.0,
+      10.0,
+      40.0,
+      0.0,
+      5.0,
+      0.0,
+      15.0,
+      5.0,
+      5.0,
+      0.0,
+      0.0,
+      5.0,
+      15.0,
+      5.0,
+      40.0,
+      25.0,
+      40.0
+     ],
+     "skills": {
+      "Data Analysis": 5,
+      "QA Testing": 2
+     }
+    },
+    {
+     "id": 4,
+     "name": "Emp 4",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "skills": {
+      "Python": 2
+     }
+    },
+    {
+     "id": 5,
+     "name": "Emp 5",
+     "role": null,
+     "hourly_rate": 1500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "skills": {
+      "Python": 1
+     }
+    },
+    {
+     "id": 6,
+     "name": "Emp 6",
+     "role": null,
+     "hourly_rate": 4500.0,
+     "weekly_capacity": 40.0,
+     "free_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "skills": {
+      "Node.js": 3,
+      "Python": 3
+     }
+    }
+   ],
+   "skills": [
+    {
+     "name": "SQL",
+     "required_level": 1
+    },
+    {
+     "name": "DevOps",
+     "required_level": 1
+    },
+    {
+     "name": "Java",
+     "required_level": 4
+    }
+   ],
+   "headcount": 5,
+   "exact_headcount": true,
+   "budget_cap": null,
+   "min_level": 1,
+   "must_include": [],
+   "avoid": [],
+   "hours_per_week": 25.0,
+   "delivery_start": "2026-12-14",
+   "delivery_end": "2027-01-24",
+   "weeks": 6,
+   "top_k": 3,
+   "time_limit_s": 1.5,
+   "max_delay_weeks": 12
+  }
+ }
+]
