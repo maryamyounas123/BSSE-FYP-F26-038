@@ -1,4 +1,0 @@
-Add these two lines to your .env.local (and to Vercel / hosting env variables later):
-
-SOLVER_URL=http://127.0.0.1:8000
-SOLVER_TIMEOUT_MS=4000

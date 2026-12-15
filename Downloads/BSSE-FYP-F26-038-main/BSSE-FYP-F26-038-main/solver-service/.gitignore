@@ -1,7 +1,0 @@
-
-# secrets
-.env
-*.env
-!.env.example
-.model_cache/
-__pycache__/
